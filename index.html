@@ -354,8 +354,8 @@
       <input type="hidden" id="editId" />
       <div class="field">
         <label for="fUrl">Đường dẫn (URL) *</label>
-        <input id="fUrl" type="url" required placeholder="https://ten-ban.github.io/ten-app/" />
-        <p class="hint" id="metaHint">Dán link GitHub Pages rồi bấm “Tự nhận thông tin” — app sẽ tự lấy tên, mô tả và đoán nhóm + biểu tượng.</p>
+        <input id="fUrl" type="url" required placeholder="Dán link GitHub Pages, Netlify hoặc link web bất kỳ" />
+        <p class="hint" id="metaHint">Dán link GitHub Pages, Netlify hoặc link web bất kỳ rồi bấm “Tự nhận thông tin” — app sẽ tự lấy tên, mô tả và đoán nhóm + biểu tượng.</p>
         <div class="btn-row" style="margin-top:8px">
           <button class="btn" type="button" id="btnAutoMeta">✨ Tự nhận thông tin từ link</button>
         </div>
@@ -767,7 +767,7 @@ function openAppForm(app){
     $('fFav').checked = false; formColor = Math.floor(Math.random() * TILE_COLORS.length);
   }
   renderEmojiRow();
-  $('metaHint').textContent = 'Dán link GitHub Pages rồi bấm “Tự nhận thông tin” — app sẽ tự lấy tên, mô tả và đoán nhóm + biểu tượng.';
+  $('metaHint').textContent = 'Dán link GitHub Pages, Netlify hoặc link web bất kỳ rồi bấm “Tự nhận thông tin” — app sẽ tự lấy tên, mô tả và đoán nhóm + biểu tượng.';
   openModal('appModal');
   setTimeout(() => $('fUrl').focus(), 60);
 }
@@ -1130,7 +1130,7 @@ function buildZip(files){
   return new Blob(chunks, { type:'application/zip' });
 }
 const SW_CODE = [
-  "const CACHE = 'my-app-hub-v3';",
+  "const CACHE = 'my-app-hub-v4';",
   "self.addEventListener('install', (e) => {",
   "  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'])).then(() => self.skipWaiting()));",
   "});",
