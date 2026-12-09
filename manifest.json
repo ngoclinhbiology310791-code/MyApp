@@ -1,11 +1,7 @@
 {
-  "name": "My APP",
-  "short_name": "My APP",
-  "start_url": "./index.html",
-  "scope": ".",
+  "background_color": "#070708",
+  "description": "Kho ứng dụng cá nhân — GitHub Pages, Netlify, Vercel và mọi liên kết web.",
   "display": "standalone",
-  "background_color": "#08080d",
-  "theme_color": "#08080d",
   "icons": [
     {
       "src": "icon-192.png",
@@ -18,5 +14,12 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "lang": "vi",
+  "name": "My APP",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "My APP",
+  "start_url": "./index.html",
+  "theme_color": "#070708"
 }
