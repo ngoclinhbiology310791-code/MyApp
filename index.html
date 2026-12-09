@@ -309,11 +309,8 @@
 </header>
 
 <main class="wrap">
-  <!-- Cài app + đổi giao diện ngay trên màn hình chính -->
+  <!-- Đổi giao diện ngay trên màn hình chính -->
   <div class="home-actions">
-    <button class="btn gold" id="btnInstallMain" type="button">
-      <span class="ta">📲 Cài My APP<small>Lên màn hình chính · dùng offline</small></span>
-    </button>
     <button class="btn" id="btnThemeToggle" type="button" aria-label="Chuyển giao diện Đen huyền bí / Trắng ngọc bích">
       <span class="ta" id="themeToggleLabel">💎 Trắng ngọc bích<small>Chạm để đổi giao diện</small></span>
     </button>
@@ -1062,7 +1059,7 @@ $('mCopyCode').addEventListener('click', async () => {
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; });
 /* Manifest là file tĩnh data:application/json;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzA3MDcwOCIsImRlc2NyaXB0aW9uIjoiQuG7mSBzxrB1IHThuq1wIOG7qW5nIGThu6VuZyBjw6EgbmjDom4iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImljb25zIjpbeyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiIxOTJ4MTkyIiwic3JjIjoiaWNvbi0xOTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6ImFueSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJtYXNrYWJsZSIsInNpemVzIjoiNTEyeDUxMiIsInNyYyI6Imljb24tNTEyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifV0sImxhbmciOiJ2aSIsIm5hbWUiOiJNeSBBUFAiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0Iiwic2NvcGUiOiIuLi8iLCJzaG9ydF9uYW1lIjoiTXkgQVBQIiwic3RhcnRfdXJsIjoiLi4vaW5kZXguaHRtbCIsInRoZW1lX2NvbG9yIjoiIzA3MDcwOCJ9 đã khai trong <head> (icon kim cương 192/512).
    Không dùng manifest blob như trước — Chrome bỏ qua manifest blob nên nút Cài không hoạt động. */
-/* Cài app: dùng chung cho nút lớn ngoài màn hình chính + mục trong Cài đặt */
+/* Cài app: dùng cho mục Cài đặt trong menu (nút trên màn hình chính đã bỏ theo yêu cầu) */
 async function doInstall(){
   if(deferredInstall){
     /* API cài PWA chuẩn của trình duyệt (không phải hộp thoại alert/confirm/prompt của trang) */
@@ -1074,13 +1071,8 @@ async function doInstall(){
     toast('Trên Android: mở menu ⋮ của trình duyệt → “Cài đặt ứng dụng / Thêm vào màn hình chính”. Trên iPhone: nút Chia sẻ → “Thêm vào MH chính”.');
   }
 }
-$('btnInstallMain').addEventListener('click', doInstall);
 $('mInstall').addEventListener('click', async () => { await doInstall(); closeModal('menuModal'); });
-/* Đã cài rồi (mở từ màn hình chính) thì ẩn nút cài cho gọn */
-try{
-  if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) $('btnInstallMain').style.display = 'none';
-}catch(e){}
-window.addEventListener('appinstalled', () => { const b = $('btnInstallMain'); if(b) b.style.display = 'none'; toast('🎉 Đã cài My APP lên màn hình chính'); });
+window.addEventListener('appinstalled', () => { toast('🎉 Đã cài My APP lên màn hình chính'); });
 
 /* Icon PNG cho bộ cài: ưu tiên file icon ngọc bích thiết kế sẵn trong assets/, dự phòng vẽ canvas */
 async function iconBytes(size){
