@@ -1,25 +1,16 @@
 {
-  "background_color": "#070708",
-  "description": "Bộ sưu tập ứng dụng cá nhân",
-  "display": "standalone",
-  "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "lang": "vi",
-  "name": "My APP",
-  "orientation": "portrait",
-  "scope": ".",
+  "name": "My APP — Mọi ứng dụng của Linh",
   "short_name": "My APP",
+  "description": "Mọi ứng dụng của Linh trên GitHub trong một đường dẫn, tự cập nhật khi có app mới.",
+  "lang": "vi",
+  "id": "./index.html",
   "start_url": "./index.html",
-  "theme_color": "#070708"
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070708",
+  "theme_color": "#070708",
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
 }
