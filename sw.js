@@ -1,9 +1,9 @@
-// My APP service worker — cache my-app-v9
+// My APP service worker — cache my-app-v10
 // Nguyên tắc: danh sách app KHÔNG BAO GIỜ lấy từ cache cũ.
 // - api.github.com: luôn mạng, không cache (repo đã xoá phải biến mất ngay).
 // - index.html / apps.js: network-first, cache chỉ dự phòng khi mất mạng.
 // - icon/manifest: cache-first.
-const CACHE = "my-app-v9";
+const CACHE = "my-app-v10";
 const CORE = ["./icon-192.png", "./icon-512.png", "./manifest.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

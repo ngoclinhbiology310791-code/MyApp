@@ -1,4 +1,4 @@
-// My APP 2.2 — CHỈ app có thật trên GitHub Pages của Linh.
+// My APP 2.3 — CHỈ app có thật trên GitHub Pages của Linh.
 // Danh sách tự load từ GitHub API: repo mới tự hiện, repo xoá tự biến mất.
 // File này chỉ gắn tên/icon đẹp khi repo còn tồn tại; app chưa có repo không cho vào.
 window.MYAPP_META = {
@@ -19,3 +19,6 @@ window.MYAPP_META = {
   "Medscore-VN.26": {"name":"MedScore VN","icon":"🩺","desc":"42 thang điểm lâm sàng"},
   "Chientuong": {"name":"Chiến Tướng Đại Quân","icon":"♟️","desc":"Cờ vua · cờ tướng · caro"}
 };
+
+// Dự phòng lần đầu mở / GitHub giới hạn lượt load: chỉ hiện tạm, load được GitHub là thay toàn bộ (repo xoá biến mất).
+window.MYAPP_FALLBACK=["MyApp","Kidup","Lichsu.Vietnam","Ke-chuyen-co-tich","SachNoi","CardioPro","Giaotiep2","Giaotiep.Gau","FriendsAndFamily","kham-pha-Bul","Toan.TiengViet1","400tu.Siro","Be-tap-danh-van","Medscore-VN.26","Chientuong"];

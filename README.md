@@ -1,16 +1,18 @@
-# My APP — 2.2 chỉ GitHub — 24/12/2026
+# My APP 2.3 — sửa load GitHub
 
-Chỉ hiện app **có thật trên GitHub Pages** của Linh: https://ngoclinhbiology310791-code.github.io/MyApp/
-App chưa có repo (PubMed Linh, Video Linh, Vua Tiếng Việt…) **không cho vào** nữa, bỏ hẳn thẻ APK/link tự thêm.
+Chỉ hiện app có thật trên GitHub Pages của Linh (`ngoclinhbiology310791-code`), xanh ngọc medical sáng, lưới 3 cột điện thoại, không tab nhóm, không nút cài ở màn hình chính.
 
-## Tự load cập nhật
-- Mở app, quay lại thẻ, focus lại, có mạng lại, mỗi 5 phút và nút **↻ Làm mới** đều load lại GitHub API (`cache: no-store`).
-- Repo mới có Pages tự hiện; **repo đã xoá tự biến mất**; repo không có GitHub Pages không hiện.
-- Dòng trạng thái báo số app GitHub + **giờ cập nhật**; đồng bộ tay báo số repo mới/xoá.
-- Service worker cache `my-app-v9`: không cache api.github.com; index/apps.js network-first.
+## Vì sao bản cũ có lúc không load được
+GitHub API không đăng nhập chỉ cho **60 lượt/giờ mỗi địa chỉ mạng**. Bản cũ gọi API mỗi lần mở app, quay lại thẻ, focus, có mạng lại và mỗi 5 phút, kèm dấu thời gian phá cache — test nhiều lần là chạm giới hạn, app lại im lặng nên trông như không load. Lần đầu mở mà lỗi thì danh sách trống.
 
-## Giao diện
-Xanh ngọc medical sáng, thẻ trắng, lưới 3 cột điện thoại, tìm không dấu, ghim ⭐/ẩn trên máy, không tab nhóm, không nút cài màn hình chính (nút cài trong 🛠️).
+## Bản 2.3 sửa
+- Tự load tiết kiệm: tối thiểu 90 giây giữa hai lần tự load; quay lại thẻ/focus chỉ load khi dữ liệu cũ hơn 3 phút; vẫn tự load mỗi 5 phút và nút ↻ Làm mới.
+- Gửi ETag (`If-None-Match`): GitHub trả 304 khi chưa đổi, không tốn lượt giới hạn.
+- Timeout 12 giây, lỗi mạng tự thử lại một lần; lỗi giới hạn báo rõ giờ thử lại.
+- Không bao giờ trống: lần đầu có danh sách dự phòng 15 app GitHub, sau đó dùng danh sách đã lưu; load được là thay toàn bộ, repo đã xoá biến mất.
+- Lỗi chỉ một dòng trạng thái + nút ↻ Thử lại, không xếp chồng thông báo.
+- Service worker cache `my-app-v10`, không cache api.github.com.
 
-## Ghi đè GitHub
-Ghi đè toàn bộ 7 file phẳng trong zip lên gốc repo **MyApp**, mở một lần, đóng hẳn, mở lại nhận cache `my-app-v9`.
+## Cài / ghi đè
+- APK 2.3/versionCode 10 cài đè giữ ghim/ẩn.
+- Web: ghi đè repo MyApp bằng toàn bộ 7 file zip, mở một lần, đóng hẳn, mở lại nhận cache v10.

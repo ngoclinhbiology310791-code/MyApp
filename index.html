@@ -25,7 +25,7 @@ main{max-width:980px;margin:auto;padding:14px 14px 90px}
 .search input::placeholder{color:#7ba294}
 .refresh{white-space:nowrap;flex:none;border:0;background:linear-gradient(145deg,#0db394,#07856c);color:#fff;font-weight:800;border-radius:16px;padding:0 17px;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(10,168,138,.35)}
 .refresh:disabled{opacity:.55}
-.status{font-size:13px;color:var(--mut);margin:2px 2px 13px;display:flex;gap:6px;flex-wrap:wrap}
+.status{font-size:13px;color:var(--mut);margin:2px 2px 13px;display:flex;gap:6px;align-items:center;white-space:nowrap}.status .msg{overflow:hidden;text-overflow:ellipsis}.status .retry{flex:none;border:0;background:none;color:var(--jade);font-weight:800;font-size:13px;cursor:pointer;padding:0}
 .status b{color:var(--deep)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
@@ -92,7 +92,7 @@ const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let favs=new Set(load(LS.fav,[])),hidden=new Set(load(LS.hidden,[])),recent=load(LS.recent,[]);try{localStorage.removeItem(LS.custom)}catch(e){}
-let repos=[],editMode=false,syncing=false,lastSync=null;
+let repos=[],editMode=false,syncing=false,lastSync=null,lastErr=null,lastTry=0,etag=null,usingFallback=false;
 const META=(window.MYAPP_META||{});
 function norm(s){return (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase()}
 function esc(s){return (s||"").toString().replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -115,7 +115,11 @@ const hid=allApps().filter(a=>hidden.has(a.id));
 $("hiddenWrap").innerHTML=(editMode&&hid.length)?`<div class="sect">Đã ẩn trên máy này (chạm để hiện lại)</div><div class="grid">${hid.map(cardHTML).join("")}</div>`:"";
 bindCards();
 const total=allApps().filter(a=>!hidden.has(a.id)).length;
-$("status").innerHTML=syncing?`<span class="spin">↻</span> Đang đồng bộ GitHub…`:`<span><b>${total} app</b></span><span>·</span><span>${repos.filter(r=>r.has_pages).length} app GitHub</span>`+(lastSync?`<span>·</span><span>cập nhật ${fmtTime(lastSync)}</span>`:"")}
+const st=$("status");
+if(syncing)st.innerHTML=`<span class="spin">↻</span> Đang load GitHub… · ${total} app`;
+else if(lastErr)st.innerHTML=`<span class="msg">⚠ ${esc(lastErr)} · danh sách đã lưu ${total} app</span><button class="retry" id="btnRetry">↻ Thử lại</button>`;
+else st.innerHTML=`<b>${total} app GitHub</b>`+(lastSync?` · cập nhật ${fmtTime(lastSync)}`:"");
+const rb=$("btnRetry");if(rb)rb.addEventListener("click",()=>sync(true))}
 function bindCards(){document.querySelectorAll(".card").forEach(el=>{let timer=null,long=false;
 el.addEventListener("pointerdown",()=>{long=false;timer=setTimeout(()=>{long=true;longPress(el.dataset.id)},550)});
 ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(timer)));
@@ -130,28 +134,43 @@ function longPress(id){const a=findApp(id);if(!a)return;
 if(editMode){if(hidden.has(id)){hidden.delete(id);toast("Đã hiện lại "+a.name)}else{hidden.add(id);toast("Đã ẩn "+a.name+" trên máy này")}save(LS.hidden,[...hidden])}
 else{if(favs.has(id)){favs.delete(id);toast("Bỏ ghim "+a.name)}else{favs.add(id);toast("⭐ Ghim "+a.name+" lên đầu")}save(LS.fav,[...favs])}
 render()}
-async function fetchAllRepos(){let page=1,out=[];
-while(page<=10){const url=`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated&page=${page}&_=${Date.now()}`;
-const res=await fetch(url,{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}});
-if(!res.ok)throw new Error("GitHub "+res.status);
-const data=await res.json();if(!Array.isArray(data))throw new Error("bad");
+async function fetchAllRepos(){let page=1,out=[],newEtag=null;
+while(page<=10){const url=`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated&page=${page}`;
+const headers={"Accept":"application/vnd.github+json"};if(page===1&&etag)headers["If-None-Match"]=etag;
+const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
+let res;try{res=await fetch(url,{headers,signal:ctl.signal})}catch(e){clearTimeout(timer);throw new Error(e&&e.name==="AbortError"?"GitHub phản hồi chậm":"Chưa có mạng tới GitHub")}
+clearTimeout(timer);
+if(res.status===304)return{notModified:true};
+if(res.status===403||res.status===429){const reset=+res.headers.get("x-ratelimit-reset");const when=reset?new Date(reset*1000):null;
+throw new Error("GitHub giới hạn lượt load tạm thời"+(when?(", thử lại sau "+when.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})):""))}
+if(!res.ok)throw new Error("GitHub lỗi "+res.status);
+if(page===1)newEtag=res.headers.get("etag");
+const data=await res.json();if(!Array.isArray(data))throw new Error("GitHub trả dữ liệu lạ");
 out=out.concat(data);if(data.length<100)break;page++}
-return out}
-async function sync(manual){if(syncing)return;syncing=true;render();$("btnSync").disabled=true;
-try{const fresh=await fetchAllRepos();
+return{repos:out,etag:newEtag}}
+async function sync(manual){if(syncing)return;
+if(!manual&&Date.now()-lastTry<90000)return; // tiết kiệm giới hạn 60 lượt/giờ của GitHub
+syncing=true;lastTry=Date.now();render();$("btnSync").disabled=true;
+try{let result;
+try{result=await fetchAllRepos()}catch(e){if(/giới hạn/.test(e.message))throw e;await new Promise(r=>setTimeout(r,2000));result=await fetchAllRepos()}
+if(result.notModified){lastSync=new Date();lastErr=null;usingFallback=false;
+const c=load(LS.cache,null);if(c){c.at=lastSync.toISOString();save(LS.cache,c)}
+if(manual)toast("Đã load · danh sách mới nhất");return}
+const fresh=result.repos;if(result.etag)etag=result.etag;
 const oldNames=new Set(repos.map(r=>r.name)),newNames=new Set(fresh.map(r=>r.name));
 const removed=[...oldNames].filter(n=>!newNames.has(n)),added=[...newNames].filter(n=>!oldNames.has(n));
-repos=fresh;lastSync=new Date();
-save(LS.cache,{at:lastSync.toISOString(),repos:repos.map(r=>({name:r.name,homepage:r.homepage,has_pages:r.has_pages,html_url:r.html_url,description:r.description,pushed_at:r.pushed_at}))});
+repos=fresh;lastSync=new Date();lastErr=null;usingFallback=false;
+save(LS.cache,{at:lastSync.toISOString(),etag:etag,repos:repos.map(r=>({name:r.name,homepage:r.homepage,has_pages:r.has_pages,html_url:r.html_url,description:r.description,pushed_at:r.pushed_at}))});
 const alive=new Set(allApps().map(a=>a.id));
 favs=new Set([...favs].filter(id=>alive.has(id)));save(LS.fav,[...favs]);
 hidden=new Set([...hidden].filter(id=>alive.has(id)));save(LS.hidden,[...hidden]);
 recent=recent.filter(id=>alive.has(id));save(LS.recent,recent);
-if(manual)toast(removed.length?`Đã đồng bộ · ${removed.length} repo đã xoá biến mất`:(added.length?`Đã đồng bộ · thêm ${added.length} repo mới`:"Đã đồng bộ · danh sách mới nhất"));
-}catch(e){if(manual)toast("Chưa đồng bộ được GitHub, kiểm tra mạng rồi thử lại")}
+if(manual)toast(removed.length?`Đã load · ${removed.length} repo đã xoá biến mất`:(added.length?`Đã load · thêm ${added.length} repo mới`:"Đã load · danh sách mới nhất"));
+}catch(e){lastErr=e.message||"Chưa load được GitHub";if(manual)toast(lastErr)}
 finally{syncing=false;$("btnSync").disabled=false;render()}}
 (function init(){document.documentElement.dataset.theme="jade";try{localStorage.setItem(LS.theme,"jade")}catch(e){}
-const c=load(LS.cache,null);if(c&&Array.isArray(c.repos)){repos=c.repos.filter(r=>r&&r.has_pages);lastSync=c.at?new Date(c.at):null}
+const c=load(LS.cache,null);if(c&&Array.isArray(c.repos)&&c.repos.length){repos=c.repos.filter(r=>r&&r.has_pages);lastSync=c.at?new Date(c.at):null;etag=c.etag||null}
+else if(Array.isArray(window.MYAPP_FALLBACK)){repos=window.MYAPP_FALLBACK.map(n=>({name:n,has_pages:true}));usingFallback=true}
 favs=new Set([...favs].filter(id=>id.startsWith("gh:")));hidden=new Set([...hidden].filter(id=>id.startsWith("gh:")));recent=recent.filter(id=>id.startsWith("gh:"));
 render();sync(false)})();
 $("btnSync").addEventListener("click",()=>sync(true));
@@ -160,8 +179,8 @@ $("btnEdit").addEventListener("click",()=>{editMode=!editMode;$("editPanel").cla
 $("btnSync2").addEventListener("click",()=>sync(true));
 $("btnReset").addEventListener("click",()=>{hidden=new Set();favs=new Set();recent=[];
 [LS.custom,LS.hidden,LS.fav,LS.recent].forEach(k=>localStorage.removeItem(k));render();toast("Đã xoá ghim/ẩn trên máy này")});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync(false)});
-window.addEventListener("focus",()=>sync(false));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(!lastSync||Date.now()-lastSync>180000))sync(false)});
+window.addEventListener("focus",()=>{if(!lastSync||Date.now()-lastSync>180000)sync(false)});
 window.addEventListener("online",()=>sync(false));
 setInterval(()=>{if(!document.hidden)sync(false)},5*60*1000);
 let deferredPrompt=null;
