@@ -1,12 +1,12 @@
-// My APP 2.3 — CHỈ app có thật trên GitHub Pages của Linh.
+// My APP 2.5 — CHỈ app có thật trên GitHub Pages của Linh.
 // Danh sách tự load từ GitHub API: repo mới tự hiện, repo xoá tự biến mất.
 // File này chỉ gắn tên/icon đẹp khi repo còn tồn tại; app chưa có repo không cho vào.
 window.MYAPP_META = {
   "MyApp": {"name":"My APP","icon":"🧭","desc":"Chỉ app có trên GitHub"},
   "Kidup": {"name":"Trò Chơi Tư Duy Cho Bé","icon":"🧠","desc":"24 trò · đề văn · gấu trắng"},
-  "Lichsu.Vietnam": {"name":"Lịch Sử Việt Nam","icon":"🏯","desc":"Từ sơ khai đến 1989 · v79"},
+  "Lichsu.Vietnam": {"name":"Lịch Sử Việt Nam","icon":"🏯","desc":"Từ sơ khai đến 1989"},
   "Ke-chuyen-co-tich": {"name":"Kể Chuyện Cổ Tích Cho Bé","icon":"🧚","desc":"120 truyện"},
-  "SachNoi": {"name":"Nghe Sách Cùng Luna","icon":"🎧","desc":"Nghe sách tắt màn hình · 2.5"},
+  "SachNoi": {"name":"Nghe Sách Cùng Luna","icon":"🎧","desc":"Nghe sách tắt màn hình"},
   "CardioPro": {"name":"CardioEnglish Pro","icon":"🫀","desc":"Tiếng Anh tim mạch 30 ngày"},
   "Giaotiep2": {"name":"Real English Level 1","icon":"🗣️","desc":"Giao tiếp A1–B1 · giọng máy"},
   "Giaotiep.Gau": {"name":"Cẩm Nang Giao Tiếp Cho Bé","icon":"🐻‍❄️","desc":"Tiếng Anh giao tiếp cho bé"},
