@@ -1,16 +1,1 @@
-{
-  "name": "My APP — Mọi ứng dụng của Linh",
-  "short_name": "My APP",
-  "description": "Mọi ứng dụng của Linh trên GitHub trong một đường dẫn, tự cập nhật khi có app mới.",
-  "lang": "vi",
-  "id": "./index.html",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#070708",
-  "theme_color": "#070708",
-  "icons": [
-    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
-  ]
-}
+{"background_color": "#e8f7f1", "description": "Mọi ứng dụng của Linh, một đường dẫn. Tự đồng bộ GitHub.", "display": "standalone", "icons": [{"sizes": "192x192", "src": "icon-192.png", "type": "image/png"}, {"purpose": "any maskable", "sizes": "512x512", "src": "icon-512.png", "type": "image/png"}], "lang": "vi", "name": "My APP — Mọi ứng dụng của Linh", "orientation": "portrait", "scope": ".", "short_name": "My APP", "start_url": "./index.html", "theme_color": "#0db394"}

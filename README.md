@@ -1,27 +1,16 @@
-# My APP — Mọi ứng dụng của Linh, một đường dẫn
+# My APP — 2.2 chỉ GitHub — 24/12/2026
 
-Trang hub tại <https://ngoclinhbiology310791-code.github.io/MyApp/> gom mọi app của Linh trên GitHub: y tế, học cho bé, tiếng Anh, sách và công cụ. Gửi một đường dẫn này cho ai cũng được, máy nào mở cũng thấy cùng danh sách.
+Chỉ hiện app **có thật trên GitHub Pages** của Linh: https://ngoclinhbiology310791-code.github.io/MyApp/
+App chưa có repo (PubMed Linh, Video Linh, Vua Tiếng Việt…) **không cho vào** nữa, bỏ hẳn thẻ APK/link tự thêm.
 
-![Trang chủ trên máy tính bảng](docs/trang-chu-tablet.png)
+## Tự load cập nhật
+- Mở app, quay lại thẻ, focus lại, có mạng lại, mỗi 5 phút và nút **↻ Làm mới** đều load lại GitHub API (`cache: no-store`).
+- Repo mới có Pages tự hiện; **repo đã xoá tự biến mất**; repo không có GitHub Pages không hiện.
+- Dòng trạng thái báo số app GitHub + **giờ cập nhật**; đồng bộ tay báo số repo mới/xoá.
+- Service worker cache `my-app-v9`: không cache api.github.com; index/apps.js network-first.
 
-## Danh sách tự cập nhật thế nào
+## Giao diện
+Xanh ngọc medical sáng, thẻ trắng, lưới 3 cột điện thoại, tìm không dấu, ghim ⭐/ẩn trên máy, không tab nhóm, không nút cài màn hình chính (nút cài trong 🛠️).
 
-Trang có hai lớp. Lớp dưới là `apps.js` đi cùng repo, chứa tên tiếng Việt, mô tả, icon thật, nhóm và các repo ẩn mặc định, nên trang mở được ngay cả khi không mạng và không bao giờ trống. Lớp trên hỏi API công khai của GitHub xem tài khoản có repo nào đang bật GitHub Pages; app nào chưa có trong `apps.js` sẽ tự xuất hiện thành thẻ "Mới trên GitHub", lấy tên, mô tả và icon từ chính manifest của app đó. Đẩy app mới lên là hub tự thấy, không phải sửa tay.
-
-Chính repo `MyApp` không tự liệt kê mình. Khi GitHub giới hạn số lần hỏi hoặc máy không có mạng, trang hiện bản đã lưu kèm một dòng trạng thái nhỏ, không báo lỗi đỏ. Trang không dùng token và không lưu mật khẩu nào.
-
-## Sửa danh sách và đưa lên mọi máy
-
-Nút **Sửa danh sách** cho đổi tên, nhóm, mô tả, đánh dấu yêu thích, ẩn app hoặc thêm link ngoài GitHub. App GitHub chỉ ẩn đi chứ không xóa mất, và mục "Đang ẩn" hiện ngay trong chế độ sửa để bật lại.
-
-Thay đổi ban đầu chỉ nằm trên máy đang sửa. Muốn mọi máy thấy giống nhau, bấm **Xuất apps.js**, rồi ghi đè file `apps.js` trong repo này bằng file vừa tải. Đó là toàn bộ quy trình cập nhật.
-
-Bản đánh vần cũ `Danh-van` ẩn mặc định vì nó dùng cùng khóa tiến độ với bản vườn tre trên cùng tên miền github.io; mở nhầm sẽ ghi vào tiến độ thật của bé. Bật lại được trong chế độ sửa khi cần đối chiếu.
-
-## Cập nhật repo MyApp
-
-Giải nén ZIP và ghi đè toàn bộ nội dung vào đúng repo `MyApp`, giữ nguyên địa chỉ. Không cần bước dựng nào. Trang cài được lên màn hình chính của máy tính bảng Android/Huawei, iPad và điện thoại, mở lại được khi không mạng, và không phụ thuộc dịch vụ Google.
-
-## Kiểm thử
-
-Bộ kiểm thử Chromium chạy bản ZIP dưới đường dẫn `/MyApp/` ở khổ Huawei 3:2 dọc/ngang, Android ngang, điện thoại và máy tính: máy sạch, app mới tự xuất hiện, giới hạn API, không mạng, di trú dữ liệu bản cũ, ẩn/hiện, xuất `apps.js`, trùng link, chữ có dấu và ký tự đặc biệt.
+## Ghi đè GitHub
+Ghi đè toàn bộ 7 file phẳng trong zip lên gốc repo **MyApp**, mở một lần, đóng hẳn, mở lại nhận cache `my-app-v9`.

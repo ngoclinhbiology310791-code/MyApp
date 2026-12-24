@@ -1,616 +1,173 @@
 <!doctype html>
-<html lang="vi" data-theme="black">
+<html lang="vi" data-theme="jade">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#070708">
-<meta name="description" content="My APP — mọi ứng dụng của Linh trên GitHub trong một đường dẫn: y tế, học cho bé, tiếng Anh, sách và công cụ. Danh sách tự cập nhật khi có app mới.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="My APP">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0db394">
 <title>My APP — Mọi ứng dụng của Linh</title>
-<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <style>
-@font-face{font-family:'Cinzel';src:url(assets/fonts/cinzel-700.ttf) format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Plus Jakarta Sans';src:url(assets/fonts/jakarta-400.ttf) format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Plus Jakarta Sans';src:url(assets/fonts/jakarta-600.ttf) format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:'Plus Jakarta Sans';src:url(assets/fonts/jakarta-700.ttf) format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Plus Jakarta Sans';src:url(assets/fonts/jakarta-800.ttf) format('truetype');font-weight:800;font-display:swap}
-:root{--radius:20px;--accent:#d4af37;--accent-2:#f3e5ab;--accent-deep:#aa8420;--bg:#070708;--bg-2:#101014;--card:rgba(24,24,30,.94);--card-2:rgba(14,14,18,.97);--text:#f6f2e7;--muted:#bcb5a2;--line:rgba(212,175,55,.28);--line-soft:rgba(255,255,255,.1);--glow:rgba(212,175,55,.17);--danger:#fb8a9b;--ok:#3fd6a4;--btn-text:#0a0a0c;--chip:#17171d}
-html[data-theme="jade"]{--accent:#0a8a5f;--accent-2:#066647;--accent-deep:#065c40;--bg:#eef7f1;--bg-2:#ffffff;--card:rgba(255,255,255,.97);--card-2:rgba(230,244,236,.98);--text:#10271c;--muted:#466256;--line:rgba(10,122,84,.42);--line-soft:rgba(15,39,28,.15);--glow:rgba(14,164,114,.2);--danger:#c81e3e;--ok:#077a4e;--btn-text:#fff;--chip:#fff}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--text);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background-color:var(--bg);background-image:radial-gradient(ellipse 85% 42% at 50% -8%,var(--glow),transparent 70%),radial-gradient(circle at 92% 96%,var(--glow),transparent 52%);background-attachment:fixed;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom,0)}
-button{font-family:inherit;cursor:pointer;color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg-2) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-mark{width:44px;height:44px;border-radius:14px;overflow:hidden;border:1px solid var(--line);flex:none;box-shadow:0 4px 16px -4px var(--glow)}
-.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
-.brand h1{margin:0;font-family:'Cinzel',serif;font-size:22px;letter-spacing:.07em;white-space:nowrap;background:linear-gradient(135deg,var(--accent-2),var(--accent) 55%,var(--accent-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-html[data-theme="jade"] .brand h1{background:linear-gradient(135deg,#0a8a5f,#065c40);-webkit-background-clip:text;background-clip:text}
-.count-badge{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-2);border:1px solid var(--line)}
-.top-actions{display:flex;gap:8px;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;min-height:44px;border-radius:13px;font-size:13.5px;font-weight:700;border:1px solid var(--line-soft);background:var(--card);color:var(--text)}
-.btn:hover{border-color:var(--line)}.btn:active{transform:scale(.97)}
-.btn.gold{background:linear-gradient(135deg,var(--accent-2),var(--accent) 55%,var(--accent-deep));color:var(--btn-text);border-color:transparent;box-shadow:0 4px 16px -4px var(--glow)}
-html[data-theme="jade"] .btn.gold{background:linear-gradient(135deg,#12a472,#077a4e)}
-.btn.ghost-danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
-.icon-btn{width:44px;padding:0;flex:none}.icon-btn svg{width:18px;height:18px}
-@keyframes spin{to{transform:rotate(360deg)}}.spinning{animation:spin .8s linear infinite}
-main{padding:18px 0 46px}
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 16px}
-.hero h2{margin:0;font-size:clamp(22px,3.4vw,32px);font-weight:800;letter-spacing:-.01em;line-height:1.18}
-.hero h2 em{font-style:normal;color:var(--accent)}
-.hero p{margin:7px 0 0;color:var(--muted);font-size:14px;line-height:1.55;max-width:620px}
-.sync-line{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;white-space:nowrap;padding-bottom:4px}
-.sync-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
-.sync-dot.warn{background:var(--accent)}
-.toolbar{display:flex;flex-wrap:wrap;gap:9px}
-.search{position:relative;flex:1 1 260px}
-.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
-.search input{width:100%;min-height:48px;padding:11px 42px 11px 42px;border-radius:15px;border:1px solid var(--line-soft);background:var(--card);color:var(--text);font:inherit;font-size:15px}
-.search input:focus{outline:none;border-color:var(--accent)}
-.search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:none;background:none;color:var(--muted);display:none;font-size:16px}
-.search .clear.on{display:block}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0 4px}
-.chip{min-height:40px;padding:8px 15px;border-radius:999px;border:1px solid var(--line-soft);background:var(--chip);font-size:13.5px;font-weight:700;color:var(--muted)}
-.chip.on{color:var(--btn-text);background:linear-gradient(135deg,var(--accent-2),var(--accent) 60%,var(--accent-deep));border-color:transparent}
-html[data-theme="jade"] .chip.on{background:linear-gradient(135deg,#12a472,#077a4e);color:#fff}
-.chip .n{opacity:.75;font-weight:600;margin-left:4px}
-.recent{margin-top:16px;display:none}.recent.on{display:block}
-.recent h3,.group-head{font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 9px}
-.recent-row{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.recent-row::-webkit-scrollbar{display:none}
-.recent-item{display:flex;align-items:center;gap:9px;flex:none;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid var(--line-soft);background:var(--card);font-size:13.5px;font-weight:700;min-height:48px}
-.recent-item img,.recent-item .mini{width:34px;height:34px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:17px}
-section.group{margin-top:24px}
-.group-head{display:flex;align-items:center;gap:10px}
-.group-head::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
-@media(min-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:400px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}}
-.card{background:linear-gradient(160deg,var(--card),var(--card-2));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:9px;position:relative;transition:transform .18s,border-color .18s,box-shadow .18s}
-.card.clickable{cursor:pointer}.card.clickable:hover{transform:translateY(-3px);border-color:var(--line);box-shadow:0 16px 30px -14px var(--glow)}
-.card .row1{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
-.tile{width:58px;height:58px;border-radius:17px;flex:none;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 16px -6px rgba(0,0,0,.45);color:#f3e5ab;font-weight:800}
-.tile img{width:100%;height:100%;object-fit:cover;display:block}
-.star{width:44px;height:44px;border:none;background:none;padding:9px;color:#7a7466;flex:none;border-radius:12px}
-html[data-theme="jade"] .star{color:#8aa79a}html[data-theme="jade"] .star.fav{color:var(--accent)}.star svg{width:100%;height:100%}.star.fav{color:var(--accent)}
-.card h3{overflow-wrap:anywhere;margin:0;font-size:15.5px;font-weight:800;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:2px}
-.tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-2);border:1px solid var(--line)}
-.tag.new{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
-.tag.old{background:transparent;color:var(--muted);border-color:var(--line-soft)}
-.updated{font-size:11.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
-.status-line{display:none;align-items:center;gap:6px;font-size:11.5px;color:var(--muted)}
-.status-line.on{display:flex}
-.dot{width:8px;height:8px;border-radius:50%;background:#7a7466;flex:none}.dot.ok{background:var(--ok)}.dot.fail{background:var(--danger)}
-.manage-row{display:none;gap:7px;padding-top:10px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
-body.managing .manage-row{display:flex}
-.manage-row .btn{flex:1;min-height:42px;font-size:12.5px;padding:6px 8px;white-space:nowrap}
-.manage-banner{display:none;margin-top:12px;padding:12px 15px;border-radius:16px;background:color-mix(in srgb,var(--accent) 11%,transparent);border:1px solid var(--line);font-size:13px;line-height:1.55;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.manage-banner.on{display:flex}
-.empty{display:none;margin-top:20px;padding:44px 20px;text-align:center;background:var(--card-2);border:1px solid var(--line-soft);border-radius:24px}
-.empty.on{display:block}.empty .big{font-size:36px}.empty h3{margin:8px 0 5px}.empty p{color:var(--muted);font-size:13.5px;line-height:1.6;max-width:360px;margin:0 auto 15px}
-footer{color:var(--muted);font-size:12.5px;line-height:1.7;padding:8px 0 34px;text-align:center}
-footer a{color:var(--accent-2)}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
-.modal.on{display:flex}@media(min-width:640px){.modal{align-items:center;padding:16px}}
-.sheet{width:100%;max-width:500px;max-height:92dvh;display:flex;flex-direction:column;background:var(--bg-2);border:1px solid var(--line);border-radius:24px 24px 0 0;overflow:hidden}
-@media(min-width:640px){.sheet{border-radius:24px}}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line-soft)}
-.sheet-head h2{margin:0;font-size:16px}.sheet-body{padding:16px 18px;overflow-y:auto}
-.x-btn{width:42px;height:42px;border:none;background:none;color:var(--muted);font-size:18px;border-radius:11px}
-.field{margin-bottom:13px}.field label{display:block;font-size:12.5px;font-weight:800;color:var(--accent-2);margin-bottom:6px}
-.field input[type=text],.field input[type=url],.field select{width:100%;min-height:46px;padding:10px 13px;border-radius:12px;font-size:15px;font-family:inherit;background:var(--bg);border:1px solid var(--line-soft);color:var(--text)}
-.field input:disabled{opacity:.65}.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
-.hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin:6px 0 0}
-.form-row{display:flex;gap:10px}.form-row>*{flex:1}
-.emoji-row{display:flex;flex-wrap:wrap;gap:6px}.emoji-row button{width:42px;height:42px;font-size:19px;border-radius:11px;background:var(--bg);border:1px solid var(--line-soft)}
-.btn-row{display:flex;gap:9px;margin-top:8px}.btn-row .btn{flex:1;min-height:48px}
-.menu-list{display:flex;flex-direction:column;gap:9px}
-.menu-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 15px;border-radius:15px;text-align:left;font-size:14px;font-weight:700;background:var(--card);border:1px solid var(--line-soft);color:var(--text);min-height:54px}
-.menu-item small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.5;margin-top:2px}
-.divider{height:1px;background:var(--line-soft);margin:16px 0}
-.check-line{display:flex;align-items:center;gap:10px;font-size:14px;padding:7px 0}.check-line input{width:22px;height:22px;accent-color:var(--accent)}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0));transform:translate(-50%,14px);z-index:80;max-width:92vw;padding:12px 18px;border-radius:15px;font-size:13.5px;font-weight:700;background:var(--bg-2);border:1px solid var(--line);color:var(--text);box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s;text-align:center;line-height:1.5}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:640px){.hero{flex-direction:column;align-items:flex-start;gap:8px}.btn .hide-s{display:none}.brand h1{font-size:19px}.card{padding:13px}.tile{width:50px;height:50px;border-radius:15px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+*{box-sizing:border-box}html,body{margin:0}
+:root{--jade:#0aa88a;--jade2:#0db394;--deep:#075e4e;--gold:#e8b64c}
+html[data-theme=jade]{--bg:#e8f7f1;--card:#ffffff;--card2:#eafaf3;--tx:#0b2e26;--mut:#4d6f64;--line:#bfe6d8;--shadow:0 8px 22px rgba(7,94,78,.13)}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;background:linear-gradient(180deg,#d7f3e8 0,#eefaf4 260px,#f6fcfa 100%)}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#0aa88a,#0db394 55%,#22c3a5);border-bottom:3px solid #ffffff;box-shadow:0 6px 20px rgba(7,94,78,.22);padding:10px 14px;color:#fff}
+.hrow{display:flex;align-items:center;gap:11px;max-width:980px;margin:auto}
+.logo{width:46px;height:46px;border-radius:14px;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+h1{font-size:21px;margin:0;line-height:1.1;color:#fff}h1 em{color:#fff3c4;font-style:normal}
+.sub{font-size:12px;color:#dcfff3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}.iconbtn{border:2px solid rgba(255,255,255,.85);background:rgba(255,255,255,.18);color:#fff;width:42px;height:42px;border-radius:13px;font-size:19px;cursor:pointer}
+main{max-width:980px;margin:auto;padding:14px 14px 90px}
+.searchrow{display:flex;gap:8px;margin:2px 0 10px}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:0 13px;box-shadow:var(--shadow)}
+.search input{flex:1;border:0;outline:0;background:none;color:var(--tx);font-size:16px;padding:13px 0;min-width:0}
+.search input::placeholder{color:#7ba294}
+.refresh{white-space:nowrap;flex:none;border:0;background:linear-gradient(145deg,#0db394,#07856c);color:#fff;font-weight:800;border-radius:16px;padding:0 17px;font-size:15px;cursor:pointer;box-shadow:0 8px 20px rgba(10,168,138,.35)}
+.refresh:disabled{opacity:.55}
+.status{font-size:13px;color:var(--mut);margin:2px 2px 13px;display:flex;gap:6px;flex-wrap:wrap}
+.status b{color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{position:relative;background:#ffffff;border:1.5px solid var(--line);border-top:4px solid var(--jade2);border-radius:19px;padding:14px 9px 12px;text-align:center;cursor:pointer;box-shadow:var(--shadow);min-height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.card:active{transform:scale(.97)}
+.card .ic{font-size:31px;line-height:1;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffffff,#d9f5ea 70%);border:1.5px solid #bfe6d8;border-radius:50%}
+.card .nm{font-weight:800;font-size:13.5px;line-height:1.25;color:var(--tx);word-break:break-word}
+.card .ds{font-size:11px;color:var(--mut);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .star{position:absolute;top:6px;right:8px;font-size:15px}
+.card .badge{position:absolute;top:7px;left:8px;font-size:9.5px;font-weight:800;color:#fff;background:var(--jade);border-radius:99px;padding:2px 7px}
+.card.nolink{opacity:.82;border-style:dashed}
+.sect{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--deep);margin:20px 2px 10px}
+.empty{text-align:center;color:var(--mut);padding:36px 16px;font-size:14px;background:#fff;border:1.5px dashed var(--line);border-radius:18px}
+.panel{display:none;background:#fff;border:1.5px solid var(--line);border-radius:19px;padding:15px;margin:0 0 14px;box-shadow:var(--shadow)}
+.panel.on{display:block}
+.panel h3{margin:0 0 6px;font-size:15px;color:var(--deep)}.panel p{font-size:12.5px;color:var(--mut);margin:0 0 10px;line-height:1.45}
+.panel input[type=text],.panel input[type=url]{width:100%;border:1.5px solid var(--line);background:#f4fbf8;color:var(--tx);border-radius:12px;padding:11px;font-size:15px;margin:0 0 8px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);background:var(--card2);color:var(--deep);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--jade);color:#fff;border-color:transparent}
+.btn.danger{color:#c0392b;background:#fff5f3}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#075e4e;color:#eafff6;border:2px solid #fff;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:50;transition:transform .25s;max-width:92vw;text-align:center;box-shadow:0 10px 26px rgba(7,94,78,.35)}
+.toast.on{transform:translate(-50%,0)}
+.spin{display:inline-block;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap top-row">
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true"><img src="assets/icon-192.png" alt=""></div>
-    <div style="display:flex;align-items:center;gap:8px"><h1>My APP</h1><span class="count-badge" id="appCount">…</span></div>
-  </div>
-  <div class="top-actions">
-    <button class="btn" id="btnShare" type="button">🔗 <span class="hide-s">Chia sẻ</span></button>
-    <button class="btn icon-btn" id="btnTheme" type="button" title="Đổi giao diện đen / trắng ngọc bích" aria-label="Đổi giao diện">💎</button>
-    <button class="btn icon-btn" id="btnMenu" type="button" title="Cài đặt và dữ liệu" aria-label="Cài đặt và dữ liệu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg></button>
-  </div>
+<header><div class="hrow">
+<img class="logo" src="icon-192.png" alt="My APP">
+<div style="min-width:0"><h1>My APP <em>· Linh</em></h1><div class="sub">Chỉ app có trên GitHub · tự cập nhật</div></div>
+<div class="sp"></div>
+<button class="iconbtn" id="btnEdit" title="Chế độ sửa">🛠️</button>
 </div></header>
-
-<main class="wrap">
-  <div class="hero">
-    <div>
-      <h2>Mọi ứng dụng của Linh,<br><em>một đường dẫn.</em></h2>
-      <p id="heroSub">App y tế, app học cho bé, tiếng Anh, sách và công cụ — danh sách tự cập nhật mỗi khi có app mới trên GitHub.</p>
-    </div>
-    <div class="sync-line"><span class="sync-dot" id="syncDot"></span><span id="syncStatus">Đang mở danh sách…</span>
-      <button class="btn icon-btn" id="btnRefresh" type="button" title="Hỏi lại GitHub ngay" aria-label="Đồng bộ lại từ GitHub" style="width:38px;min-height:38px"><svg id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></button>
-    </div>
-  </div>
-
-  <div class="toolbar">
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-      <input id="searchInput" type="search" placeholder="Tìm app — gõ không dấu cũng được…" autocomplete="off" aria-label="Tìm ứng dụng">
-      <button class="clear" id="btnClearSearch" type="button" aria-label="Xóa tìm kiếm">✕</button>
-    </div>
-    <button class="btn" id="btnManage" type="button">✏️ <span id="manageLabel">Sửa danh sách</span></button>
-  </div>
-  <div class="chips" id="chips" role="tablist" aria-label="Nhóm ứng dụng"></div>
-
-  <div class="manage-banner" id="manageBanner">
-    <span>🛠️ <strong>Chế độ sửa.</strong> Thay đổi chỉ nằm trên máy này cho tới khi Linh xuất <strong>apps.js</strong> và ghi đè vào repo — lúc đó mọi máy mới thấy giống nhau. App GitHub thì ẩn đi chứ không xóa mất.</span>
-    <span style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="btnAdd" type="button">＋ Thêm link ngoài</button>
-      <button class="btn" id="btnExportConfig2" type="button">📤 Xuất apps.js</button>
-      <button class="btn gold" id="btnDoneManage" type="button">Xong</button>
-    </span>
-  </div>
-
-  <div class="recent" id="recentBox"><h3>Mở gần đây trên máy này</h3><div class="recent-row" id="recentRow"></div></div>
-  <div id="sections"></div>
-  <section class="empty" id="emptyState">
-    <div class="big">✨</div><h3>Không thấy app nào khớp</h3>
-    <p>Thử gõ ngắn lại hoặc bỏ bộ lọc nhóm. Danh sách gốc vẫn ở đây, không mất đi đâu.</p>
-    <button class="btn gold" id="btnResetFilter" type="button">Hiện tất cả</button>
-  </section>
+<main>
+<div class="searchrow">
+<label class="search">🔎<input id="q" type="search" placeholder="Tìm app… không dấu cũng được" autocomplete="off"></label>
+<button class="refresh" id="btnSync">↻ Làm mới</button>
+</div>
+<div class="status" id="status">Đang mở danh sách…</div>
+<section class="panel" id="editPanel">
+<h3>🛠️ Chế độ sửa</h3>
+<p>Chỉ hiện app <b>có thật trên GitHub Pages</b> của Linh — app chưa có repo không cho vào. Danh sách <b>tự load</b> khi mở app, quay lại thẻ, có mạng lại và mỗi 5 phút: repo mới tự hiện, <b>repo đã xoá tự biến mất</b>. Ẩn app / ghim ⭐ chỉ nằm trên máy này.</p>
+<div class="btnrow">
+<button class="btn pri" id="btnSync2">↻ Load lại GitHub</button>
+<button class="btn" id="btnInstall" style="display:none">📲 Cài My APP</button>
+<button class="btn danger" id="btnReset">↺ Xoá ghim/ẩn trên máy này</button>
+</div>
+<p style="margin-top:10px">Chạm giữ một thẻ để ghim ⭐, trong chế độ sửa chạm giữ để ẩn/hiện app.</p>
+</section>
+<div id="recentWrap"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">Không thấy app nào khớp.<br>Thử gõ ngắn lại, hoặc bấm ↻ Làm mới để đồng bộ GitHub.</div>
+<div id="hiddenWrap"></div>
 </main>
-<footer class="wrap">My APP tự đọc các repo công khai có GitHub Pages của <a id="ghProfile" href="#" target="_blank" rel="noopener noreferrer">Linh trên GitHub</a>. App mới đẩy lên là tự xuất hiện ở đây; khi không mạng, trang hiện danh sách đã biên tập đi cùng repo.</footer>
-
-<div class="modal" id="appModal" role="dialog" aria-modal="true"><div class="sheet">
-  <div class="sheet-head"><h2 id="appModalTitle">Sửa ứng dụng</h2><button class="x-btn" type="button" data-close="appModal" aria-label="Đóng">✕</button></div>
-  <form class="sheet-body" id="appForm">
-    <input type="hidden" id="editKey">
-    <div class="field"><label for="fUrl">Đường dẫn</label><input id="fUrl" type="url" required placeholder="https://…">
-      <p class="hint" id="urlHint"></p>
-      <div class="btn-row" id="autoRow"><button class="btn" type="button" id="btnAutoMeta">✨ Tự nhận tên và mô tả từ link</button></div></div>
-    <div class="field"><label for="fName">Tên ứng dụng *</label><input id="fName" type="text" required maxlength="80"></div>
-    <div class="form-row">
-      <div class="field"><label for="fEmoji">Biểu tượng dự phòng</label><input id="fEmoji" type="text" maxlength="8" style="text-align:center;font-size:19px"></div>
-      <div class="field" style="flex:2"><label for="fCategory">Nhóm</label><select id="fCategory"></select></div>
-    </div>
-    <div class="field"><label>Chọn nhanh</label><div class="emoji-row" id="emojiRow"></div></div>
-    <div class="field"><label for="fNote">Mô tả một câu</label><input id="fNote" type="text" maxlength="180" placeholder="App này làm gì, cho ai…"></div>
-    <label class="check-line"><input type="checkbox" id="fFav"> ⭐ Yêu thích</label>
-    <label class="check-line"><input type="checkbox" id="fHidden"> 🙈 Ẩn khỏi danh sách</label>
-    <div class="btn-row"><button class="btn" type="button" data-close="appModal">Hủy</button><button class="btn gold" type="submit">Lưu</button></div>
-  </form>
-</div></div>
-
-<div class="modal" id="menuModal" role="dialog" aria-modal="true"><div class="sheet">
-  <div class="sheet-head"><h2>Cài đặt &amp; dữ liệu</h2><button class="x-btn" type="button" data-close="menuModal" aria-label="Đóng">✕</button></div>
-  <div class="sheet-body">
-    <div class="menu-list">
-      <button class="menu-item" type="button" id="mShare"><span>🔗 Chia sẻ đường dẫn này<small>Gửi một link duy nhất cho mọi app của Linh</small></span><span>›</span></button>
-      <button class="menu-item" type="button" id="mInstall"><span>📲 Cài My APP lên màn hình chính<small>Mở như app thật, xem danh sách cả khi không mạng</small></span><span>›</span></button>
-      <button class="menu-item" type="button" id="mTheme"><span>💎 Đổi giao diện<small>Đen huyền bí hoặc trắng ngọc bích</small></span><span>›</span></button>
-      <button class="menu-item" type="button" id="mRefresh"><span>🔄 Hỏi lại GitHub ngay<small id="mRefreshNote">Tìm repo mới có GitHub Pages</small></span><span>›</span></button>
-      <button class="menu-item" type="button" id="mCheckLinks"><span>🩺 Kiểm tra link thật<small>Đọc mã trạng thái thật; link không kiểm tra được sẽ nói rõ chứ không báo OK bừa</small></span><span>›</span></button>
-    </div>
-    <div class="divider"></div>
-    <div class="field" style="margin-bottom:4px"><label>Đưa thay đổi lên mọi máy</label></div>
-    <div class="menu-list">
-      <button class="menu-item" type="button" id="mExportConfig"><span>📤 Xuất apps.js để cập nhật repo<small>Ghi đè file apps.js trong repo MyApp là mọi máy thấy danh sách, tên và lựa chọn ẩn giống hệt</small></span><span>›</span></button>
-      <button class="menu-item" type="button" id="mExport"><span>📥 Sao lưu máy này (JSON)<small>Chỉ phần riêng của máy: sửa tay, link ngoài, yêu thích, mở gần đây</small></span><span>›</span></button>
-      <label class="menu-item" style="cursor:pointer"><span>♻️ Khôi phục sao lưu<small>Nhận cả file sao lưu của bản My APP cũ</small></span><span>›</span><input type="file" id="importFile" accept=".json,application/json" hidden></label>
-      <button class="menu-item" type="button" id="mReset"><span>🧹 Bỏ mọi sửa tay trên máy này<small>Quay về danh sách trong repo cộng app GitHub tự tìm</small></span><span>›</span></button>
-    </div>
-    <div class="divider"></div><p class="hint" id="dataInfo"></p>
-  </div>
-</div></div>
-
-<div class="modal" id="confirmModal" role="dialog" aria-modal="true" style="z-index:60"><div class="sheet" style="max-width:390px">
-  <div class="sheet-body" style="padding-top:20px">
-    <h2 id="confirmTitle" style="margin:0 0 7px;font-size:16px">Xác nhận</h2>
-    <p id="confirmMsg" class="hint" style="margin:0"></p>
-    <div class="btn-row" style="margin-top:16px"><button class="btn" type="button" id="btnConfirmNo">Hủy</button><button class="btn" type="button" id="btnConfirmYes" style="background:#dc2645;color:#fff;border-color:transparent">Xác nhận</button></div>
-  </div>
-</div></div>
-<div class="toast" id="toast" role="status"></div>
-
+<div class="toast" id="toast"></div>
 <script src="apps.js"></script>
 <script>
-'use strict';
-/* My APP — một đường dẫn cho mọi app GitHub của Linh.
-   Lớp dưới: apps.js đi cùng repo (tên, mô tả, icon, nhóm, repo ẩn) nên máy nào
-   mở cũng thấy và không mạng vẫn có danh sách. Lớp trên: API GitHub công khai
-   tìm repo có Pages chưa biên tập rồi tự thêm thẻ. Sửa tay nằm riêng từng máy
-   cho tới khi Linh xuất apps.js ghi đè repo. */
-const CONFIG = window.MYAPP_CONFIG || {owner:'ngoclinhbiology310791-code',selfRepo:'MyApp',groups:['Khác'],hiddenRepos:[],apps:[]};
-const OWNER = CONFIG.owner, SELF = (CONFIG.selfRepo||'MyApp').toLowerCase();
-const GROUPS = CONFIG.groups && CONFIG.groups.length ? CONFIG.groups : ['Khác'];
-const KEY_LOCAL='myapp_hub_local_v1', KEY_CACHE='myapp_hub_github_v1';
-const KEY_OLD_APPS='myapp_luxury_apps_v2', KEY_OLD_GH='myapp_luxury_gh_v2', KEY_THEME='myapp_luxury_theme_v1', KEY_RECENT='myapp_luxury_recent_v1';
-const CACHE_TTL = 6*60*60*1000;
-const EMOJIS=['✨','🩺','💓','🎋','🔤','🐻‍❄️','🧩','🔬','🌙','💬','📚','🎧','♟️','🎟️','🧮','📝','🎮','🏠','🛠️','📈'];
+"use strict";
+const USER="ngoclinhbiology310791-code";
+const LS={fav:"myapp-fav-v2",hidden:"myapp-hidden-v2",custom:"myapp-custom-v2",recent:"myapp-recent-v2",theme:"myapp-theme",cache:"myapp-repos-cache-v2"};
 const $=id=>document.getElementById(id);
-const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-const normUrl=u=>{try{const x=new URL(String(u).trim());return (x.origin+x.pathname).replace(/\/+$/,'').toLowerCase()}catch(e){return String(u||'').trim().replace(/\/+$/,'').toLowerCase()}};
-const safeUrl=u=>{try{const x=new URL(String(u).trim());return (x.protocol==='https:'||x.protocol==='http:')?x.href:''}catch(e){return ''}};
-const uid=()=>'manual-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-let toastTimer=null;
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),3400)}
-function fmtDate(iso){const d=new Date(iso);return isNaN(d)?'':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
-function timeAgo(iso){const s=(Date.now()-new Date(iso).getTime())/1000;if(!isFinite(s)||s<0)return'';if(s<90)return'vừa xong';if(s<3600)return Math.floor(s/60)+' phút trước';if(s<86400)return Math.floor(s/3600)+' giờ trước';if(s<86400*30)return Math.floor(s/86400)+' ngày trước';return fmtDate(iso)}
-
-let local={overrides:{},manual:[],linkChecks:{},migrated:false};
-let cache={fetchedAt:'',repos:[]};
-let recentIds=[],query='',filter='Tất cả',managing=false,syncing=false,checking=false,syncNote='',syncWarn=false,confirmCb=null,deferredInstall=null;
-
-function readJSON(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
-function saveLocal(){try{localStorage.setItem(KEY_LOCAL,JSON.stringify(local))}catch(e){toast('Máy này không lưu được dữ liệu trình duyệt')}}
-function saveCache(){try{localStorage.setItem(KEY_CACHE,JSON.stringify(cache))}catch(e){}}
-function saveRecent(){try{localStorage.setItem(KEY_RECENT,JSON.stringify(recentIds.slice(0,12)))}catch(e){}}
-
-function repoFromUrl(u){
-  const m=String(u||'').match(/^https?:\/\/([^.]+)\.github\.io\/([^/?#]+)/i);
-  return (m && m[1].toLowerCase()===OWNER.toLowerCase()) ? decodeURIComponent(m[2]) : '';
-}
-function prettyRepoName(r){return String(r||'').replace(/[-_.]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()).trim()}
-/* Di trú bản cũ: bỏ 4 app mẫu bịa link github.com, giữ yêu thích, tên Linh đã
-   tự sửa (khác tên máy đoán) và link ngoài thêm tay. Token cũ bị xóa. */
-function migrateOld(apps){
-  if(!Array.isArray(apps)) return 0; let kept=0;
-  apps.forEach(a=>{
-    if(!a||!a.name||!safeUrl(a.url)) return;
-    if(normUrl(a.url)==='https://github.com'||String(a.id||'').startsWith('sample-')) return;
-    const repo=repoFromUrl(a.url);
-    if(repo){
-      const key='repo:'+repo.toLowerCase(), o=local.overrides[key]||{};
-      if(a.favorite) o.favorite=true;
-      if(a.name && a.name!==prettyRepoName(repo) && !CONFIG.apps.some(c=>c.repo&&c.repo.toLowerCase()===repo.toLowerCase()&&c.name===a.name)){
-        o.name=String(a.name).slice(0,80);
-        if(a.note&&a.note!=='GitHub Pages App') o.note=String(a.note).slice(0,180);
-        if(GROUPS.includes(a.category)) o.category=a.category;
-      }
-      if(Object.keys(o).length){local.overrides[key]=o;kept++}
-    }else if(!local.manual.some(m=>normUrl(m.url)===normUrl(a.url))){
-      local.manual.push({id:String(a.id||uid()),name:String(a.name).slice(0,80),url:safeUrl(a.url),category:GROUPS.includes(a.category)?a.category:'Khác',note:String(a.note||'').slice(0,180),emoji:String(a.icon||'✨').slice(0,8),favorite:!!a.favorite});kept++;
-    }
-  }); return kept;
-}
-function loadState(){
-  const l=readJSON(KEY_LOCAL,null);
-  if(l&&typeof l==='object') local={overrides:l.overrides||{},manual:Array.isArray(l.manual)?l.manual:[],linkChecks:l.linkChecks||{},migrated:!!l.migrated};
-  const c=readJSON(KEY_CACHE,null); if(c&&Array.isArray(c.repos)) cache=c;
-  const r=readJSON(KEY_RECENT,[]); if(Array.isArray(r)) recentIds=r.filter(x=>typeof x==='string');
-  if(!local.migrated){
-    migrateOld(readJSON(KEY_OLD_APPS,[]));
-    const g=readJSON(KEY_OLD_GH,null);
-    if(g&&g.token){delete g.token;try{localStorage.setItem(KEY_OLD_GH,JSON.stringify(g))}catch(e){}}
-    local.migrated=true; saveLocal();
-  }
-  let theme='black'; try{theme=localStorage.getItem(KEY_THEME)||'black'}catch(e){}
-  applyTheme(theme==='jade'||theme==='emerald'?'jade':'black',false);
-  $('ghProfile').href='https://github.com/'+encodeURIComponent(OWNER);
-}
-function applyTheme(name,persist){
-  if(name!=='jade')name='black';
-  document.documentElement.setAttribute('data-theme',name);
-  document.querySelector('meta[name="theme-color"]').setAttribute('content',name==='jade'?'#eef7f1':'#070708');
-  $('btnTheme').textContent=name==='jade'?'🌙':'💎';
-  if(persist!==false){try{localStorage.setItem(KEY_THEME,name)}catch(e){}}
-}
-
-/* ---------- Gộp ba lớp thành danh sách ---------- */
-function guessMeta(text){
-  const t=norm(text);
-  if(/ecg|dien tim|med|y khoa|thang diem|tim mach|clinic|score|benh|noi tiet|suc khoe/.test(t))return{emoji:'🩺',category:'Y tế'};
-  if(/english|tieng anh|vocab|ielts|toeic|family and friends|400 tu|giao tiep/.test(t))return{emoji:'💬',category:'Tiếng Anh'};
-  if(/be\b|tre|danh van|tu duy|co tich|kham pha|kid|hoc cho|toan|chu cai/.test(t))return{emoji:'🧩',category:'Học cho bé'};
-  if(/sach|book|truyen|co\b|chess|caro|game|nhac|phim/.test(t))return{emoji:'🎧',category:'Giải trí & sách'};
-  if(/tool|calc|xo so|vietlott|ghi chu|tai chinh|dashboard|tien ich/.test(t))return{emoji:'🛠️',category:'Công cụ'};
-  return{emoji:'✨',category:'Khác'};
-}
-function pagesUrl(r){
-  const hp=r.homepage&&safeUrl(r.homepage);
-  if(r.has_pages) return 'https://'+OWNER+'.github.io/'+r.name+'/';
-  return hp||'';
-}
-function allApps(){
-  const byKey=new Map(), hiddenCfg=new Set((CONFIG.hiddenRepos||[]).map(x=>String(x).toLowerCase()));
-  (CONFIG.apps||[]).forEach((a,i)=>{
-    if(!a||!a.name||!safeUrl(a.url))return;
-    const key=a.repo?'repo:'+String(a.repo).toLowerCase():'url:'+normUrl(a.url);
-    byKey.set(key,{key,repo:a.repo||'',name:a.name,url:safeUrl(a.url),category:GROUPS.includes(a.category)?a.category:'Khác',note:a.note||'',iconPath:a.iconPath||'',emoji:a.emoji||'✨',color:a.color||'#242019',favorite:!!a.favorite,badge:a.badge||'',status:a.status||'current',pushedAt:a.pushedAt||'',order:typeof a.order==='number'?a.order:i,source:a.repo?'curated':'manual',isNew:false,hidden:!!(a.repo&&hiddenCfg.has(String(a.repo).toLowerCase()))});
-  });
-  (cache.repos||[]).forEach(r=>{
-    if(!r||!r.name||r.name.toLowerCase()===SELF)return;
-    const url=pagesUrl(r); if(!url)return;
-    const key='repo:'+r.name.toLowerCase(), have=byKey.get(key);
-    if(have){have.pushedAt=r.pushed_at||have.pushedAt;have.archived=!!r.archived;return}
-    const e=r.enrich||{}, meta=guessMeta(r.name+' '+(e.name||'')+' '+(r.description||'')+' '+(e.note||''));
-    byKey.set(key,{key,repo:r.name,name:e.name||prettyRepoName(r.name),url,category:meta.category,note:e.note||r.description||'App mới trên GitHub, chưa có mô tả biên tập.',iconPath:e.icon||'',emoji:meta.emoji,color:'#242019',favorite:false,badge:'',status:'current',pushedAt:r.pushed_at||'',order:900,source:'github',isNew:true,hidden:hiddenCfg.has(r.name.toLowerCase()),archived:!!r.archived});
-  });
-  local.manual.forEach((a,i)=>{
-    if(!a||!a.name||!safeUrl(a.url))return;
-    const key='manual:'+a.id;
-    if([...byKey.values()].some(x=>normUrl(x.url)===normUrl(a.url)))return;
-    byKey.set(key,{key,repo:'',name:a.name,url:safeUrl(a.url),category:GROUPS.includes(a.category)?a.category:'Khác',note:a.note||'',iconPath:a.iconPath||'',emoji:a.emoji||'✨',color:a.color||'#242019',favorite:!!a.favorite,badge:'Link ngoài',status:'current',pushedAt:'',order:800+i,source:'manual',isNew:false,hidden:false});
-  });
-  return [...byKey.values()].map(a=>{
-    const o=local.overrides[a.key]||{};
-    return Object.assign({},a,o,{key:a.key,repo:a.repo,url:o.url&&a.source==='manual'?o.url:a.url,source:a.source,isNew:a.isNew&&!o.name});
-  });
-}
-function visibleApps(){
-  let list=allApps().filter(a=>managing||!a.hidden);
-  if(filter==='⭐ Yêu thích')list=list.filter(a=>a.favorite);
-  else if(filter!=='Tất cả')list=list.filter(a=>a.category===filter);
-  const words=norm(query.trim()).split(/\s+/).filter(Boolean);
-  if(words.length)list=list.filter(a=>{const h=norm(a.name+' '+a.note+' '+a.repo+' '+a.category+' '+a.url);return words.every(w=>h.includes(w))});
-  return list.sort((a,b)=>(a.hidden-b.hidden)||((b.favorite?1:0)-(a.favorite?1:0))||(a.order-b.order)||a.name.localeCompare(b.name,'vi'));
-}
-
-/* ---------- Vẽ trang ---------- */
-function tileHtml(a){
-  const mono=esc((a.name||'?').trim().charAt(0).toUpperCase());
-  const inner=a.iconPath?'<img src="'+esc(a.iconPath)+'" alt="" loading="lazy" onerror="this.outerHTML=\''+esc(a.emoji||mono)+'\'">':esc(a.emoji||mono);
-  return '<div class="tile" style="background:'+esc(a.color||'#242019')+'">'+inner+'</div>';
-}
-function cardHtml(a){
-  const chk=local.linkChecks[a.key];
-  const tags=[];
-  if(a.isNew)tags.push('<span class="tag new">Mới trên GitHub</span>');
-  if(a.badge)tags.push('<span class="tag '+(a.status==='duplicate'?'old':'')+'">'+esc(a.badge)+'</span>');
-  if(a.archived)tags.push('<span class="tag old">Repo đã lưu trữ</span>');
-  if(a.hidden)tags.push('<span class="tag old">Đang ẩn</span>');
-  const status=chk?'<div class="status-line on"><span class="dot '+(chk.s==='ok'?'ok':chk.s==='fail'?'fail':'')+'"></span><span>'+(chk.s==='ok'?'Link mở được':chk.s==='fail'?'Link lỗi'+(chk.code?' ('+chk.code+')':''):'Không kiểm tra được từ trình duyệt')+' • '+timeAgo(chk.t)+'</span></div>':'';
-  const manage='<div class="manage-row"><button class="btn" type="button" data-act="edit" data-key="'+esc(a.key)+'">✏️ Sửa</button>'+
-    '<button class="btn" type="button" data-act="hide" data-key="'+esc(a.key)+'">'+(a.hidden?'👁️ Hiện lại':'🙈 Ẩn')+'</button>'+
-    (a.source==='manual'&&a.key.startsWith('manual:')?'<button class="btn ghost-danger" type="button" data-act="del" data-key="'+esc(a.key)+'">🗑️ Xóa</button>':'')+'</div>';
-  return '<article class="card'+(managing?'':' clickable')+'" data-card="'+esc(a.key)+'" '+(managing?'':'tabindex="0" role="link" aria-label="Mở '+esc(a.name)+'"')+' style="'+(a.hidden?'opacity:.62':'')+'">'+
-    '<div class="row1">'+tileHtml(a)+'<button class="star'+(a.favorite?' fav':'')+'" type="button" data-act="fav" data-key="'+esc(a.key)+'" aria-label="'+(a.favorite?'Bỏ yêu thích':'Đánh dấu yêu thích')+' '+esc(a.name)+'"><svg viewBox="0 0 24 24" fill="'+(a.favorite?'currentColor':'none')+'" stroke="currentColor" stroke-width="2"><path stroke-linejoin="round" d="M11.05 2.93c.3-.92 1.6-.92 1.9 0l1.52 4.67a1 1 0 00.95.69h4.91c.97 0 1.37 1.24.59 1.81l-3.97 2.89a1 1 0 00-.37 1.12l1.52 4.67c.3.92-.75 1.69-1.54 1.12l-3.97-2.89a1 1 0 00-1.18 0l-3.97 2.89c-.79.57-1.84-.2-1.54-1.12l1.52-4.67a1 1 0 00-.37-1.12L2.6 10.1c-.78-.57-.38-1.81.59-1.81h4.91a1 1 0 00.95-.69z"/></svg></button></div>'+
-    '<h3>'+esc(a.name)+'</h3><p class="note">'+esc(a.note||a.url)+'</p>'+
-    '<div class="meta">'+tags.join('')+(a.pushedAt?'<span class="updated">Cập nhật '+fmtDate(a.pushedAt)+'</span>':'')+'</div>'+status+manage+'</article>';
-}
-function render(){
-  const all=allApps(), shown=all.filter(a=>!a.hidden);
-  $('appCount').textContent=shown.length+' app';
-  $('syncStatus').textContent=syncNote||(cache.fetchedAt?'GitHub • đồng bộ '+timeAgo(cache.fetchedAt):'Danh sách trong repo');
-  $('syncDot').classList.toggle('warn',syncWarn);
-  $('dataInfo').textContent='Danh sách gốc nằm trong file apps.js của repo, cộng các repo công khai có GitHub Pages mà trang tự tìm thấy. Phần sửa tay của máy này nằm trong trình duyệt; không có token hay mật khẩu nào được lưu.';
-  const counts={}; shown.forEach(a=>counts[a.category]=(counts[a.category]||0)+1);
-  const chips=['Tất cả','⭐ Yêu thích'].concat(GROUPS.filter(g=>counts[g]||managing));
-  if(!chips.includes(filter))filter='Tất cả';
-  $('chips').innerHTML=chips.map(c=>'<button class="chip'+(c===filter?' on':'')+'" type="button" data-chip="'+esc(c)+'">'+esc(c)+'<span class="n">'+(c==='Tất cả'?shown.length:c==='⭐ Yêu thích'?shown.filter(a=>a.favorite).length:(counts[c]||0))+'</span></button>').join('');
-  const recent=recentIds.map(id=>all.find(a=>a.key===id||a.repo===id)).filter(a=>a&&!a.hidden).slice(0,6);
-  const showRecent=recent.length&&!query&&filter==='Tất cả'&&!managing;
-  $('recentBox').classList.toggle('on',!!showRecent);
-  if(showRecent)$('recentRow').innerHTML=recent.map(a=>'<button class="recent-item" type="button" data-open="'+esc(a.key)+'">'+(a.iconPath?'<img src="'+esc(a.iconPath)+'" alt="" onerror="this.outerHTML=\'<span class=&quot;mini&quot;>'+esc(a.emoji)+'</span>\'">':'<span class="mini" style="background:'+esc(a.color)+'">'+esc(a.emoji)+'</span>')+esc(a.name)+'</button>').join('');
-  const list=visibleApps(); let html='';
-  if(query||filter==='⭐ Yêu thích'){
-    if(list.length)html='<section class="group"><h3 class="group-head">'+(query?'Kết quả tìm kiếm':'Yêu thích')+'</h3><div class="grid">'+list.map(cardHtml).join('')+'</div></section>';
-  }else{
-    GROUPS.forEach(g=>{
-      const inGroup=list.filter(a=>a.category===g&&!a.hidden);
-      if(inGroup.length)html+='<section class="group"><h3 class="group-head">'+esc(g)+' · '+inGroup.length+'</h3><div class="grid">'+inGroup.map(cardHtml).join('')+'</div></section>';
-    });
-    const hidden=list.filter(a=>a.hidden);
-    if(managing&&hidden.length)html+='<section class="group"><h3 class="group-head">Đang ẩn · '+hidden.length+'</h3><div class="grid">'+hidden.map(cardHtml).join('')+'</div></section>';
-  }
-  $('sections').innerHTML=html;
-  $('emptyState').classList.toggle('on',!list.length);
-}
-function setManaging(on){managing=on;document.body.classList.toggle('managing',on);$('manageBanner').classList.toggle('on',on);$('manageLabel').textContent=on?'Đang sửa':'Sửa danh sách';render()}
-function openApp(a){recentIds=[a.key].concat(recentIds.filter(x=>x!==a.key)).slice(0,12);saveRecent();window.open(a.url,'_blank','noopener,noreferrer');setTimeout(render,80)}
-function findApp(key){return allApps().find(a=>a.key===key)}
-function setOverride(a,patch){
-  if(a.key.startsWith('manual:')){const m=local.manual.find(x=>'manual:'+x.id===a.key);if(m)Object.assign(m,patch)}
-  else local.overrides[a.key]=Object.assign({},local.overrides[a.key],patch);
-  saveLocal();render();
-}
-
-/* ---------- GitHub tự cập nhật ---------- */
-async function fetchJSON(url,ms){
-  const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);
-  try{const r=await fetch(url,{headers:{'Accept':'application/vnd.github+json'},signal:c.signal});return r}finally{clearTimeout(t)}
-}
-async function enrichRepo(r){
-  const base='https://'+OWNER+'.github.io/'+r.name+'/';
-  try{
-    const m=await fetch(base+'manifest.json',{cache:'no-cache'});
-    if(m.ok){const j=await m.json();
-      const icons=(j.icons||[]).filter(i=>i.src&&!String(i.src).startsWith('data:'));
-      const icon=icons.find(i=>String(i.sizes).includes('192'))||icons[0];
-      if(j.name||j.short_name)return{name:String(j.short_name||j.name).slice(0,80),note:String(j.description||r.description||'').slice(0,180),icon:icon?new URL(icon.src,base).href:''};
-    }
-  }catch(e){}
-  try{
-    const p=await fetch(base,{cache:'no-cache'}); if(!p.ok)return{};
-    const html=(await p.text()).slice(0,250000), doc=new DOMParser().parseFromString(html,'text/html');
-    const iconEl=doc.querySelector('link[rel~="icon"][href],link[rel="apple-touch-icon"][href]');
-    let icon=iconEl?iconEl.getAttribute('href'):'';
-    icon=icon&&!icon.startsWith('data:')?new URL(icon,base).href:'';
-    return{name:(doc.title||'').replace(/^[\p{Emoji}\s·•-]+/u,'').slice(0,80),note:(doc.querySelector('meta[name="description"]')?.content||r.description||'').slice(0,180),icon};
-  }catch(e){return{}}
-}
-async function syncGithub(force){
-  if(syncing)return; syncing=true; $('refreshIcon').classList.add('spinning');
-  try{
-    if(!navigator.onLine)throw new Error('offline');
-    let repos=[],page=1;
-    while(page<=5){
-      const r=await fetchJSON('https://api.github.com/users/'+encodeURIComponent(OWNER)+'/repos?per_page=100&sort=updated&page='+page);
-      if(r.status===403||r.status===429)throw new Error('rate');
-      if(!r.ok)throw new Error('http'+r.status);
-      const batch=await r.json(); if(!Array.isArray(batch))throw new Error('bad');
-      repos=repos.concat(batch); if(batch.length<100)break; page++;
-    }
-    const curated=new Set((CONFIG.apps||[]).filter(a=>a.repo).map(a=>String(a.repo).toLowerCase()));
-    const oldByName=new Map((cache.repos||[]).map(r=>[String(r.name).toLowerCase(),r]));
-    const keep=repos.filter(r=>r.name&&r.name.toLowerCase()!==SELF&&(r.has_pages||safeUrl(r.homepage)))
-      .map(r=>({name:r.name,homepage:r.homepage||'',has_pages:!!r.has_pages,description:r.description||'',pushed_at:r.pushed_at||r.updated_at||'',archived:!!r.archived,enrich:(oldByName.get(r.name.toLowerCase())||{}).enrich}));
-    const unknown=keep.filter(r=>!curated.has(r.name.toLowerCase())&&!r.enrich&&r.has_pages);
-    await Promise.all(unknown.slice(0,12).map(async r=>{r.enrich=await enrichRepo(r)}));
-    const before=new Set((cache.repos||[]).map(r=>String(r.name).toLowerCase()));
-    const fresh=keep.filter(r=>!before.has(r.name.toLowerCase())&&!curated.has(r.name.toLowerCase()));
-    cache={fetchedAt:new Date().toISOString(),repos:keep}; saveCache();
-    syncWarn=false; syncNote='GitHub • vừa đồng bộ, '+keep.length+' repo có trang';
-    if(force)toast(fresh.length?'✨ Có '+fresh.length+' app mới: '+fresh.map(r=>r.enrich?.name||r.name).join(', '):'✅ Đã hỏi GitHub — danh sách đang mới nhất');
-  }catch(e){
-    syncWarn=true;
-    syncNote=cache.fetchedAt?'Chưa hỏi được GitHub • hiện bản lưu '+timeAgo(cache.fetchedAt):'Chưa hỏi được GitHub • hiện danh sách trong repo';
-    if(force)toast(e.message==='rate'?'GitHub đang giới hạn số lần hỏi từ mạng này. Danh sách đã lưu vẫn nguyên, lát nữa thử lại nhé.':e.message==='offline'?'Máy đang không có mạng. Danh sách trong repo vẫn mở được.':'Chưa kết nối được GitHub. Danh sách đã lưu vẫn nguyên.');
-  }finally{syncing=false;$('refreshIcon').classList.remove('spinning');render()}
-}
-
-/* ---------- Kiểm tra link thật ---------- */
-async function checkOne(a){
-  const attempt=async(mode,method='HEAD')=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(a.url,{method,mode,cache:'no-store',signal:c.signal});return (method==='HEAD'&&(r.status===405||r.status===501))?fetch(a.url,{mode,cache:'no-store'}):r}finally{clearTimeout(t)}};
-  try{const r=await attempt('cors');local.linkChecks[a.key]={s:r.ok?'ok':'fail',code:r.status,t:new Date().toISOString()}}
-  catch(e){try{await attempt('no-cors');local.linkChecks[a.key]={s:'unknown',t:new Date().toISOString()}}catch(_){local.linkChecks[a.key]={s:'fail',t:new Date().toISOString()}}}
-}
-async function checkAllLinks(){
-  if(checking)return; if(!navigator.onLine){toast('Máy đang không có mạng nên Id không kiểm tra, để kết quả cũ không bị ghi đè thành lỗi.');return} checking=true; const list=allApps().filter(a=>!a.hidden);
-  toast('🩺 Đang kiểm tra '+list.length+' link…');
-  for(let i=0;i<list.length;i+=4){await Promise.all(list.slice(i,i+4).map(checkOne));saveLocal();render()}
-  checking=false;
-  const bad=list.filter(a=>local.linkChecks[a.key]?.s==='fail'), unk=list.filter(a=>local.linkChecks[a.key]?.s==='unknown');
-  toast(bad.length?'🔗 '+bad.length+' link lỗi thật: '+bad.map(a=>a.name).join(', '):unk.length?'🔗 Các link kiểm tra được đều mở được; '+unk.length+' link ngoài không cho trình duyệt kiểm tra.':'🔗 Mọi link đều mở được');
-}
-
-/* ---------- Form / menu / xuất nhập ---------- */
-function openModal(id){$(id).classList.add('on')}function closeModal(id){$(id).classList.remove('on')}
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))});
-function askConfirm(t,m,cb){$('confirmTitle').textContent=t;$('confirmMsg').textContent=m;confirmCb=cb;openModal('confirmModal')}
-$('btnConfirmNo').onclick=()=>{confirmCb=null;closeModal('confirmModal')};
-$('btnConfirmYes').onclick=()=>{const c=confirmCb;confirmCb=null;closeModal('confirmModal');if(c)c()};
-function openAppForm(a){
-  $('fCategory').innerHTML=GROUPS.map(g=>'<option>'+esc(g)+'</option>').join('');
-  $('emojiRow').innerHTML=EMOJIS.map(e=>'<button type="button" data-emoji="'+e+'">'+e+'</button>').join('');
-  $('editKey').value=a?a.key:''; $('appModalTitle').textContent=a?'Sửa “'+a.name+'”':'Thêm link ngoài GitHub';
-  $('fUrl').value=a?a.url:''; $('fUrl').disabled=!!(a&&a.repo);
-  $('urlHint').textContent=a&&a.repo?'Đường dẫn lấy thẳng từ repo '+a.repo+' nên không sửa ở đây. Đổi tên repo trên GitHub thì hub tự thấy đường dẫn mới.':'Dán link rồi bấm tự nhận thông tin, hoặc tự điền tên cũng được.';
-  $('autoRow').style.display=a&&a.repo?'none':'flex';
-  $('fName').value=a?a.name:'';$('fEmoji').value=a?a.emoji:'✨';$('fCategory').value=a?a.category:'Công cụ';
-  $('fNote').value=a?a.note:'';$('fFav').checked=!!(a&&a.favorite);$('fHidden').checked=!!(a&&a.hidden);
-  openModal('appModal'); setTimeout(()=>$(a?'fName':'fUrl').focus(),70);
-}
-$('emojiRow').onclick=e=>{const b=e.target.closest('[data-emoji]');if(b)$('fEmoji').value=b.dataset.emoji};
-$('btnAutoMeta').onclick=async()=>{
-  const url=safeUrl($('fUrl').value); if(!url){toast('Hãy dán link https:// trước đã');return}
-  $('urlHint').textContent='⏳ Đang đọc trang…';
-  try{
-    const r=await fetch(url); if(!r.ok)throw 0;
-    const doc=new DOMParser().parseFromString((await r.text()).slice(0,250000),'text/html');
-    if(doc.title)$('fName').value=doc.title.slice(0,80);
-    $('fNote').value=(doc.querySelector('meta[name="description"]')?.content||'').slice(0,180);
-    const m=guessMeta($('fName').value+' '+$('fNote').value);$('fCategory').value=m.category;$('fEmoji').value=m.emoji;
-    $('urlHint').textContent='✅ Đã lấy tên và mô tả của trang — kiểm tra lại rồi lưu.';
-  }catch(e){const m=guessMeta(url);$('fCategory').value=m.category;$('fEmoji').value=m.emoji;$('urlHint').textContent='Trang đó không cho đọc chéo từ trình duyệt. Id đã đoán nhóm từ link, Linh tự điền tên giúp nhé.'}
-};
-$('appForm').onsubmit=e=>{
-  e.preventDefault();
-  const name=$('fName').value.trim(),key=$('editKey').value;
-  const patch={name:name.slice(0,80),category:$('fCategory').value,note:$('fNote').value.trim().slice(0,180),emoji:$('fEmoji').value.trim().slice(0,8)||'✨',favorite:$('fFav').checked,hidden:$('fHidden').checked};
-  if(!name){toast('App cần một cái tên');return}
-  if(key){
-    const a=findApp(key); if(!a)return;
-    if(a.source==='manual'){const url=safeUrl($('fUrl').value);if(!url){toast('Link phải bắt đầu bằng https://');return}
-      if(allApps().some(x=>x.key!==key&&normUrl(x.url)===normUrl(url))){toast('Đã có một thẻ dùng đúng link này');return} patch.url=url}
-    setOverride(a,patch); toast('✅ Đã lưu “'+name+'” trên máy này');
-  }else{
-    const url=safeUrl($('fUrl').value); if(!url){toast('Link phải bắt đầu bằng https://');return}
-    if(allApps().some(x=>normUrl(x.url)===normUrl(url))){toast('Đã có một thẻ dùng đúng link này');return}
-    local.manual.push(Object.assign({id:uid(),url},patch));saveLocal();render();toast('✨ Đã thêm “'+name+'”');
-  }
-  closeModal('appModal');
-};
-function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
-function exportConfig(){
-  const apps=allApps();
-  const config={owner:OWNER,selfRepo:CONFIG.selfRepo||'MyApp',groups:GROUPS,
-    hiddenRepos:apps.filter(a=>a.repo&&a.hidden).map(a=>a.repo),
-    apps:apps.filter(a=>a.repo||!a.hidden).map((a,i)=>{const o={};if(a.repo)o.repo=a.repo;Object.assign(o,{name:a.name,url:a.url,category:a.category,note:a.note,iconPath:a.iconPath||null,emoji:a.emoji,color:a.color,status:a.status||'current',pushedAt:a.pushedAt||''});if(a.favorite)o.favorite=true;if(a.badge&&a.badge!=='Link ngoài')o.badge=a.badge;o.order=i;return o})};
-  const text='/* Danh sách biên tập của My APP, xuất từ trong app ngày '+new Date().toLocaleDateString('vi-VN')+'.\n   Ghi đè file apps.js trong repo MyApp bằng file này là mọi máy thấy giống nhau.\n   App mới trên GitHub Pages vẫn tự xuất hiện dù chưa có ở đây. */\nwindow.MYAPP_CONFIG = '+JSON.stringify(config,null,2).replace(/<\//g,'<\\/')+';\n';
-  download(new Blob([text],{type:'text/javascript'}),'apps.js');
-  toast('📤 Đã tải apps.js — ghi đè file cùng tên trong repo MyApp là mọi máy cập nhật theo');
-}
-async function shareHub(){
-  const url=location.origin+location.pathname;
-  if(navigator.share){try{await navigator.share({title:'My APP — Mọi ứng dụng của Linh',text:'Mọi ứng dụng của Linh trong một đường dẫn',url});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(url);toast('🔗 Đã copy đường dẫn: '+url)}catch(e){toast(url)}
-}
-
-/* ---------- Sự kiện ---------- */
-$('sections').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-act]');
-  if(btn){e.stopPropagation();const a=findApp(btn.dataset.key);if(!a)return;const act=btn.dataset.act;
-    if(act==='fav'){setOverride(a,{favorite:!a.favorite});toast(a.favorite?'Đã bỏ yêu thích “'+a.name+'”':'⭐ Đã đánh dấu yêu thích “'+a.name+'”')}
-    else if(act==='edit')openAppForm(a);
-    else if(act==='hide'){setOverride(a,{hidden:!a.hidden});toast(a.hidden?'👁️ “'+a.name+'” đã hiện lại':'🙈 Đã ẩn “'+a.name+'” trên máy này. Xuất apps.js nếu muốn ẩn trên mọi máy.')}
-    else if(act==='del')askConfirm('Xóa link ngoài?','Xóa hẳn “'+a.name+'” khỏi máy này?',()=>{local.manual=local.manual.filter(m=>'manual:'+m.id!==a.key);delete local.overrides[a.key];saveLocal();render();toast('🗑️ Đã xóa “'+a.name+'”')});
-    return}
-  if(managing)return;
-  const card=e.target.closest('[data-card]'); if(card){const a=findApp(card.dataset.card);if(a)openApp(a)}
-});
-$('sections').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.card&&!managing){const a=findApp(e.target.dataset.card);if(a)openApp(a)}});
-$('recentRow').onclick=e=>{const b=e.target.closest('[data-open]');if(b){const a=findApp(b.dataset.open);if(a)openApp(a)}};
-$('chips').onclick=e=>{const b=e.target.closest('[data-chip]');if(b){filter=b.dataset.chip;render()}};
-$('searchInput').oninput=e=>{query=e.target.value;$('btnClearSearch').classList.toggle('on',!!query);render()};
-$('btnClearSearch').onclick=$('btnResetFilter').onclick=()=>{query='';filter='Tất cả';$('searchInput').value='';$('btnClearSearch').classList.remove('on');render()};
-$('btnManage').onclick=()=>setManaging(!managing);
-$('btnDoneManage').onclick=()=>setManaging(false);
-$('btnAdd').onclick=()=>openAppForm(null);
-$('btnRefresh').onclick=()=>syncGithub(true);
-$('btnShare').onclick=shareHub;
-$('btnTheme').onclick=()=>{const j=document.documentElement.dataset.theme!=='jade';applyTheme(j?'jade':'black',true);toast(j?'💎 Trắng ngọc bích':'🌙 Đen huyền bí')};
-$('btnMenu').onclick=()=>{render();openModal('menuModal')};
-$('mTheme').onclick=()=>$('btnTheme').click();
-$('mShare').onclick=()=>{closeModal('menuModal');shareHub()};
-$('mRefresh').onclick=()=>{closeModal('menuModal');syncGithub(true)};
-$('mCheckLinks').onclick=()=>{closeModal('menuModal');checkAllLinks()};
-$('mExportConfig').onclick=$('btnExportConfig2').onclick=exportConfig;
-$('mExport').onclick=()=>{download(new Blob([JSON.stringify({app:'My APP',version:3,exportedAt:new Date().toISOString(),theme:document.documentElement.dataset.theme,local,recentIds},null,2)],{type:'application/json'}),'my-app-may-nay-'+new Date().toISOString().slice(0,10)+'.json');toast('📥 Đã tải sao lưu của máy này')};
-$('importFile').onchange=e=>{
-  const f=e.target.files[0];e.target.value='';if(!f)return;
-  f.text().then(t=>{const j=JSON.parse(t);
-    if(j&&j.local&&typeof j.local==='object'){
-      const seen=new Set(),man=[];
-      (Array.isArray(j.local.manual)?j.local.manual:[]).forEach(m=>{if(!m||!m.name||!safeUrl(m.url)||seen.has(normUrl(m.url)))return;seen.add(normUrl(m.url));man.push({id:seen.has('id'+m.id)?uid():String(m.id||uid()),name:String(m.name).slice(0,80),url:safeUrl(m.url),category:GROUPS.includes(m.category)?m.category:'Khác',note:String(m.note||'').slice(0,180),emoji:String(m.emoji||'✨').slice(0,8),favorite:!!m.favorite,hidden:!!m.hidden});seen.add('id'+m.id)});
-      const ov={};Object.entries(j.local.overrides||{}).forEach(([k,o])=>{if(o&&typeof o==='object'){ov[k]={};if(o.name)ov[k].name=String(o.name).slice(0,80);if(o.note!=null)ov[k].note=String(o.note).slice(0,180);if(GROUPS.includes(o.category))ov[k].category=o.category;if(o.emoji)ov[k].emoji=String(o.emoji).slice(0,8);ov[k].favorite=!!o.favorite;ov[k].hidden=!!o.hidden}});
-      local={overrides:ov,manual:man,linkChecks:{},migrated:true};recentIds=Array.isArray(j.recentIds)?j.recentIds:recentIds}
-    else if(j&&(Array.isArray(j)||Array.isArray(j.apps))){const n=migrateOld(Array.isArray(j)?j:j.apps);toast('♻️ Đã nhận sao lưu bản cũ, giữ '+n+' phần riêng thật và bỏ app mẫu')}
-    else throw 0;
-    saveLocal();saveRecent();closeModal('menuModal');render();if(j.local)toast('♻️ Đã khôi phục sao lưu');
-  }).catch(()=>toast('File đó không phải sao lưu My APP'));
-};
-$('mReset').onclick=()=>askConfirm('Bỏ mọi sửa tay?','Tên sửa tay, link ngoài, yêu thích và lựa chọn ẩn trên máy này sẽ mất. Danh sách trong repo và app GitHub tự tìm vẫn nguyên.',()=>{local={overrides:{},manual:[],linkChecks:{},migrated:true};recentIds=[];saveLocal();saveRecent();closeModal('menuModal');render();toast('🧹 Đã quay về danh sách gốc')});
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
-$('mInstall').onclick=async()=>{
-  if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null}
-  else toast('Trên máy tính bảng Android hoặc Huawei: mở menu ⋮ của trình duyệt rồi chọn “Cài đặt ứng dụng” hay “Thêm vào màn hình chính”. Trên iPad: nút Chia sẻ rồi “Thêm vào MH chính”.');
-  closeModal('menuModal');
-};
-window.addEventListener('online',()=>syncGithub(false));
-
-loadState(); render();
-if(!cache.fetchedAt||Date.now()-new Date(cache.fetchedAt).getTime()>CACHE_TTL) syncGithub(false);
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let favs=new Set(load(LS.fav,[])),hidden=new Set(load(LS.hidden,[])),recent=load(LS.recent,[]);try{localStorage.removeItem(LS.custom)}catch(e){}
+let repos=[],editMode=false,syncing=false,lastSync=null;
+const META=(window.MYAPP_META||{});
+function norm(s){return (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase()}
+function esc(s){return (s||"").toString().replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
+function fmtTime(d){return d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})}
+function prettify(n){return n.replace(/[-_.]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}
+function repoToApp(r){const m=META[r.name]||{};const url="https://"+USER+".github.io/"+r.name+"/";
+return{id:"gh:"+r.name,repo:r.name,name:m.name||prettify(r.name),icon:m.icon||"🌐",desc:m.desc||r.description||"",url:url,source:"github"}}
+function allApps(){return repos.filter(r=>r&&r.has_pages).map(repoToApp)}
+function cardHTML(a){const star=favs.has(a.id)?'<span class="star">⭐</span>':"";
+return `<div class="card" data-id="${esc(a.id)}" role="button" tabindex="0">${star}<div class="ic">${esc(a.icon)}</div><div class="nm">${esc(a.name)}</div>${a.desc?`<div class="ds">${esc(a.desc)}</div>`:""}</div>`}
+function render(){const q=norm($("q").value.trim());let apps=allApps().filter(a=>!hidden.has(a.id));
+if(q)apps=apps.filter(a=>norm(a.name+" "+a.desc+" "+(a.repo||"")).includes(q));
+apps.sort((a,b)=>(favs.has(b.id)-favs.has(a.id))||a.name.localeCompare(b.name,"vi"));
+$("grid").innerHTML=apps.map(cardHTML).join("");$("empty").style.display=apps.length?"none":"block";
+const byId={};allApps().forEach(a=>byId[a.id]=a);
+const rec=recent.map(id=>byId[id]).filter(a=>a&&!hidden.has(a.id)).slice(0,5);
+$("recentWrap").innerHTML=(!q&&rec.length)?`<div class="sect">Mở gần đây</div><div class="grid">${rec.map(cardHTML).join("")}</div><div class="sect">Tất cả app</div>`:"";
+const hid=allApps().filter(a=>hidden.has(a.id));
+$("hiddenWrap").innerHTML=(editMode&&hid.length)?`<div class="sect">Đã ẩn trên máy này (chạm để hiện lại)</div><div class="grid">${hid.map(cardHTML).join("")}</div>`:"";
+bindCards();
+const total=allApps().filter(a=>!hidden.has(a.id)).length;
+$("status").innerHTML=syncing?`<span class="spin">↻</span> Đang đồng bộ GitHub…`:`<span><b>${total} app</b></span><span>·</span><span>${repos.filter(r=>r.has_pages).length} app GitHub</span>`+(lastSync?`<span>·</span><span>cập nhật ${fmtTime(lastSync)}</span>`:"")}
+function bindCards(){document.querySelectorAll(".card").forEach(el=>{let timer=null,long=false;
+el.addEventListener("pointerdown",()=>{long=false;timer=setTimeout(()=>{long=true;longPress(el.dataset.id)},550)});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>clearTimeout(timer)));
+el.addEventListener("click",()=>{if(!long)openApp(el.dataset.id)});
+el.addEventListener("keydown",e=>{if(e.key==="Enter")openApp(el.dataset.id)})})}
+function findApp(id){return allApps().find(a=>a.id===id)}
+function openApp(id){const a=findApp(id);if(!a)return;
+if(hidden.has(id)&&editMode){hidden.delete(id);save(LS.hidden,[...hidden]);render();toast("Đã hiện lại "+a.name);return}
+recent=[id,...recent.filter(x=>x!==id)].slice(0,8);save(LS.recent,recent);
+window.open(a.url,"_blank","noopener");setTimeout(render,300)}
+function longPress(id){const a=findApp(id);if(!a)return;
+if(editMode){if(hidden.has(id)){hidden.delete(id);toast("Đã hiện lại "+a.name)}else{hidden.add(id);toast("Đã ẩn "+a.name+" trên máy này")}save(LS.hidden,[...hidden])}
+else{if(favs.has(id)){favs.delete(id);toast("Bỏ ghim "+a.name)}else{favs.add(id);toast("⭐ Ghim "+a.name+" lên đầu")}save(LS.fav,[...favs])}
+render()}
+async function fetchAllRepos(){let page=1,out=[];
+while(page<=10){const url=`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated&page=${page}&_=${Date.now()}`;
+const res=await fetch(url,{cache:"no-store",headers:{"Accept":"application/vnd.github+json"}});
+if(!res.ok)throw new Error("GitHub "+res.status);
+const data=await res.json();if(!Array.isArray(data))throw new Error("bad");
+out=out.concat(data);if(data.length<100)break;page++}
+return out}
+async function sync(manual){if(syncing)return;syncing=true;render();$("btnSync").disabled=true;
+try{const fresh=await fetchAllRepos();
+const oldNames=new Set(repos.map(r=>r.name)),newNames=new Set(fresh.map(r=>r.name));
+const removed=[...oldNames].filter(n=>!newNames.has(n)),added=[...newNames].filter(n=>!oldNames.has(n));
+repos=fresh;lastSync=new Date();
+save(LS.cache,{at:lastSync.toISOString(),repos:repos.map(r=>({name:r.name,homepage:r.homepage,has_pages:r.has_pages,html_url:r.html_url,description:r.description,pushed_at:r.pushed_at}))});
+const alive=new Set(allApps().map(a=>a.id));
+favs=new Set([...favs].filter(id=>alive.has(id)));save(LS.fav,[...favs]);
+hidden=new Set([...hidden].filter(id=>alive.has(id)));save(LS.hidden,[...hidden]);
+recent=recent.filter(id=>alive.has(id));save(LS.recent,recent);
+if(manual)toast(removed.length?`Đã đồng bộ · ${removed.length} repo đã xoá biến mất`:(added.length?`Đã đồng bộ · thêm ${added.length} repo mới`:"Đã đồng bộ · danh sách mới nhất"));
+}catch(e){if(manual)toast("Chưa đồng bộ được GitHub, kiểm tra mạng rồi thử lại")}
+finally{syncing=false;$("btnSync").disabled=false;render()}}
+(function init(){document.documentElement.dataset.theme="jade";try{localStorage.setItem(LS.theme,"jade")}catch(e){}
+const c=load(LS.cache,null);if(c&&Array.isArray(c.repos)){repos=c.repos.filter(r=>r&&r.has_pages);lastSync=c.at?new Date(c.at):null}
+favs=new Set([...favs].filter(id=>id.startsWith("gh:")));hidden=new Set([...hidden].filter(id=>id.startsWith("gh:")));recent=recent.filter(id=>id.startsWith("gh:"));
+render();sync(false)})();
+$("btnSync").addEventListener("click",()=>sync(true));
+$("q").addEventListener("input",render);
+$("btnEdit").addEventListener("click",()=>{editMode=!editMode;$("editPanel").classList.toggle("on",editMode);render()});
+$("btnSync2").addEventListener("click",()=>sync(true));
+$("btnReset").addEventListener("click",()=>{hidden=new Set();favs=new Set();recent=[];
+[LS.custom,LS.hidden,LS.fav,LS.recent].forEach(k=>localStorage.removeItem(k));render();toast("Đã xoá ghim/ẩn trên máy này")});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync(false)});
+window.addEventListener("focus",()=>sync(false));
+window.addEventListener("online",()=>sync(false));
+setInterval(()=>{if(!document.hidden)sync(false)},5*60*1000);
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("btnInstall").style.display=""});
+$("btnInstall").addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("btnInstall").style.display="none"}});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
 </html>
