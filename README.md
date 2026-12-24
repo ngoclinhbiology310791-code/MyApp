@@ -16,3 +16,10 @@ GitHub API không đăng nhập chỉ cho **60 lượt/giờ mỗi địa chỉ 
 ## Cài / ghi đè
 - APK 2.3/versionCode 10 cài đè giữ ghim/ẩn.
 - Web: ghi đè repo MyApp bằng toàn bộ 7 file zip, mở một lần, đóng hẳn, mở lại nhận cache v10.
+
+
+## 2.4 (cache my-app-v11)
+- Bấm ↻ Làm mới bỏ ETag, bắt buộc lấy mới từ api.github.com/users/ngoclinhbiology310791-code/repos (cache: no-store).
+- Tự load mỗi 2 phút, quay lại thẻ/focus khi dữ liệu cũ hơn 60 giây; tự load vẫn dùng ETag tiết kiệm giới hạn 60 lượt/giờ.
+- Giờ cập nhật hiển thị HH:MM:SS Asia/Saigon; danh sách từ bộ nhớ ghi rõ 'danh sách đã lưu'.
+- Ô 🔗 Gán repo: dán link github.com/owner/repo, owner/repo hoặc tên repo của Linh; kiểm tra api.github.com/repos/owner/repo theo thời gian thực, chỉ hiện khi repo có GitHub Pages. Mỗi lần load kiểm tra lại repo đã gán, repo đã xoá tự mất thẻ. Chạm giữ thẻ đã gán trong chế độ sửa để bỏ gán.

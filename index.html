@@ -66,16 +66,20 @@ main{max-width:980px;margin:auto;padding:14px 14px 90px}
 <label class="search">🔎<input id="q" type="search" placeholder="Tìm app… không dấu cũng được" autocomplete="off"></label>
 <button class="refresh" id="btnSync">↻ Làm mới</button>
 </div>
+<div class="searchrow" style="margin-bottom:8px">
+<label class="search">🔗<input id="repoInput" type="text" placeholder="Dán link repo GitHub hoặc tên repo…" autocomplete="off" autocapitalize="off"></label>
+<button class="refresh" id="btnAddRepo">＋ Gán repo</button>
+</div>
 <div class="status" id="status">Đang mở danh sách…</div>
 <section class="panel" id="editPanel">
 <h3>🛠️ Chế độ sửa</h3>
-<p>Chỉ hiện app <b>có thật trên GitHub Pages</b> của Linh — app chưa có repo không cho vào. Danh sách <b>tự load</b> khi mở app, quay lại thẻ, có mạng lại và mỗi 5 phút: repo mới tự hiện, <b>repo đã xoá tự biến mất</b>. Ẩn app / ghim ⭐ chỉ nằm trên máy này.</p>
+<p>Chỉ hiện app <b>có thật trên GitHub Pages</b> của Linh — app chưa có repo không cho vào. Danh sách <b>tự load</b> khi mở app, quay lại thẻ, có mạng lại và mỗi 2 phút: repo mới tự hiện, <b>repo đã xoá tự biến mất</b>. Ẩn app / ghim ⭐ chỉ nằm trên máy này.</p>
 <div class="btnrow">
 <button class="btn pri" id="btnSync2">↻ Load lại GitHub</button>
 <button class="btn" id="btnInstall" style="display:none">📲 Cài My APP</button>
 <button class="btn danger" id="btnReset">↺ Xoá ghim/ẩn trên máy này</button>
 </div>
-<p style="margin-top:10px">Chạm giữ một thẻ để ghim ⭐, trong chế độ sửa chạm giữ để ẩn/hiện app.</p>
+<p style="margin-top:10px">Chạm giữ một thẻ để ghim ⭐, trong chế độ sửa chạm giữ để ẩn/hiện app, chạm giữ thẻ repo đã gán để bỏ gán.</p>
 </section>
 <div id="recentWrap"></div>
 <div class="grid" id="grid"></div>
@@ -87,23 +91,24 @@ main{max-width:980px;margin:auto;padding:14px 14px 90px}
 <script>
 "use strict";
 const USER="ngoclinhbiology310791-code";
-const LS={fav:"myapp-fav-v2",hidden:"myapp-hidden-v2",custom:"myapp-custom-v2",recent:"myapp-recent-v2",theme:"myapp-theme",cache:"myapp-repos-cache-v2"};
+const LS={fav:"myapp-fav-v2",hidden:"myapp-hidden-v2",custom:"myapp-custom-v2",recent:"myapp-recent-v2",theme:"myapp-theme",cache:"myapp-repos-cache-v2",pinned:"myapp-pinned-repos-v1"};
 const $=id=>document.getElementById(id);
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let favs=new Set(load(LS.fav,[])),hidden=new Set(load(LS.hidden,[])),recent=load(LS.recent,[]);try{localStorage.removeItem(LS.custom)}catch(e){}
-let repos=[],editMode=false,syncing=false,lastSync=null,lastErr=null,lastTry=0,etag=null,usingFallback=false;
+let favs=new Set(load(LS.fav,[])),hidden=new Set(load(LS.hidden,[])),recent=load(LS.recent,[]),pinned=load(LS.pinned,[]);if(!Array.isArray(pinned))pinned=[];try{localStorage.removeItem(LS.custom)}catch(e){}
+let repos=[],editMode=false,syncing=false,lastSync=null,lastErr=null,lastTry=0,etag=null,usingFallback=false,fromCache=false;
 const META=(window.MYAPP_META||{});
 function norm(s){return (s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase()}
 function esc(s){return (s||"").toString().replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
-function fmtTime(d){return d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})+" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})}
+function fmtTime(d){return d.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Asia/Saigon"})+" "+d.toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",timeZone:"Asia/Saigon"})+" (giờ VN)"}
 function prettify(n){return n.replace(/[-_.]+/g," ").replace(/\b\w/g,c=>c.toUpperCase())}
-function repoToApp(r){const m=META[r.name]||{};const url="https://"+USER+".github.io/"+r.name+"/";
-return{id:"gh:"+r.name,repo:r.name,name:m.name||prettify(r.name),icon:m.icon||"🌐",desc:m.desc||r.description||"",url:url,source:"github"}}
-function allApps(){return repos.filter(r=>r&&r.has_pages).map(repoToApp)}
+function repoOwner(r){return (r.owner&&r.owner.login)||r._owner||USER}
+function repoToApp(r){const owner=repoOwner(r),m=(owner===USER?META[r.name]:null)||{};const url="https://"+owner+".github.io/"+r.name+"/";
+return{id:owner===USER?"gh:"+r.name:"gh:"+owner+"/"+r.name,repo:r.name,owner:owner,name:m.name||prettify(r.name),icon:m.icon||"🌐",desc:m.desc||r.description||"",url:url,source:"github",pinned:!!r._pinned}}
+function allApps(){const seen=new Set(),out=[];for(const r of repos){if(!r||!r.has_pages)continue;const k=(repoOwner(r)+"/"+r.name).toLowerCase();if(seen.has(k))continue;seen.add(k);out.push(repoToApp(r))}return out}
 function cardHTML(a){const star=favs.has(a.id)?'<span class="star">⭐</span>':"";
-return `<div class="card" data-id="${esc(a.id)}" role="button" tabindex="0">${star}<div class="ic">${esc(a.icon)}</div><div class="nm">${esc(a.name)}</div>${a.desc?`<div class="ds">${esc(a.desc)}</div>`:""}</div>`}
+return `<div class="card" data-id="${esc(a.id)}" role="button" tabindex="0">${a.pinned?'<span class="badge">🔗 đã gán</span>':""}${star}<div class="ic">${esc(a.icon)}</div><div class="nm">${esc(a.name)}</div>${a.desc?`<div class="ds">${esc(a.desc)}</div>`:""}</div>`}
 function render(){const q=norm($("q").value.trim());let apps=allApps().filter(a=>!hidden.has(a.id));
 if(q)apps=apps.filter(a=>norm(a.name+" "+a.desc+" "+(a.repo||"")).includes(q));
 apps.sort((a,b)=>(favs.has(b.id)-favs.has(a.id))||a.name.localeCompare(b.name,"vi"));
@@ -118,7 +123,7 @@ const total=allApps().filter(a=>!hidden.has(a.id)).length;
 const st=$("status");
 if(syncing)st.innerHTML=`<span class="spin">↻</span> Đang load GitHub… · ${total} app`;
 else if(lastErr)st.innerHTML=`<span class="msg">⚠ ${esc(lastErr)} · danh sách đã lưu ${total} app</span><button class="retry" id="btnRetry">↻ Thử lại</button>`;
-else st.innerHTML=`<b>${total} app GitHub</b>`+(lastSync?` · cập nhật ${fmtTime(lastSync)}`:"");
+else st.innerHTML=`<b>${total} app GitHub</b>`+(lastSync?` · ${fromCache?"danh sách đã lưu":"cập nhật"} ${fmtTime(lastSync)}`:"");
 const rb=$("btnRetry");if(rb)rb.addEventListener("click",()=>sync(true))}
 function bindCards(){document.querySelectorAll(".card").forEach(el=>{let timer=null,long=false;
 el.addEventListener("pointerdown",()=>{long=false;timer=setTimeout(()=>{long=true;longPress(el.dataset.id)},550)});
@@ -131,36 +136,73 @@ if(hidden.has(id)&&editMode){hidden.delete(id);save(LS.hidden,[...hidden]);rende
 recent=[id,...recent.filter(x=>x!==id)].slice(0,8);save(LS.recent,recent);
 window.open(a.url,"_blank","noopener");setTimeout(render,300)}
 function longPress(id){const a=findApp(id);if(!a)return;
+if(editMode&&a.pinned){pinned=pinned.filter(x=>!(x.owner===a.owner&&x.name===a.repo));save(LS.pinned,pinned);repos=repos.filter(r=>!(r._pinned&&repoOwner(r)===a.owner&&r.name===a.repo));toast("Đã bỏ gán "+a.owner+"/"+a.repo);render();return}
 if(editMode){if(hidden.has(id)){hidden.delete(id);toast("Đã hiện lại "+a.name)}else{hidden.add(id);toast("Đã ẩn "+a.name+" trên máy này")}save(LS.hidden,[...hidden])}
 else{if(favs.has(id)){favs.delete(id);toast("Bỏ ghim "+a.name)}else{favs.add(id);toast("⭐ Ghim "+a.name+" lên đầu")}save(LS.fav,[...favs])}
 render()}
-async function fetchAllRepos(){let page=1,out=[],newEtag=null;
-while(page<=10){const url=`https://api.github.com/users/${USER}/repos?per_page=100&sort=updated&page=${page}`;
-const headers={"Accept":"application/vnd.github+json"};if(page===1&&etag)headers["If-None-Match"]=etag;
+async function fetchAllRepos(force){let page=1,out=[],newEtag=null;
+while(page<=10){const url=`https://api.github.com/users/${USER}/repos?per_page=100&sort=full_name&page=${page}`;
+const headers={"Accept":"application/vnd.github+json"};if(page===1&&etag&&!force)headers["If-None-Match"]=etag;
 const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
-let res;try{res=await fetch(url,{headers,signal:ctl.signal})}catch(e){clearTimeout(timer);throw new Error(e&&e.name==="AbortError"?"GitHub phản hồi chậm":"Chưa có mạng tới GitHub")}
+let res;try{res=await fetch(url,{headers,signal:ctl.signal,cache:"no-store"})}catch(e){clearTimeout(timer);throw new Error(e&&e.name==="AbortError"?"GitHub phản hồi chậm":"Chưa có mạng tới GitHub")}
 clearTimeout(timer);
 if(res.status===304)return{notModified:true};
 if(res.status===403||res.status===429){const reset=+res.headers.get("x-ratelimit-reset");const when=reset?new Date(reset*1000):null;
-throw new Error("GitHub giới hạn lượt load tạm thời"+(when?(", thử lại sau "+when.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})):""))}
+throw new Error("GitHub giới hạn lượt load tạm thời"+(when?(", thử lại sau "+fmtTime(when)):""))}
 if(!res.ok)throw new Error("GitHub lỗi "+res.status);
 if(page===1)newEtag=res.headers.get("etag");
 const data=await res.json();if(!Array.isArray(data))throw new Error("GitHub trả dữ liệu lạ");
 out=out.concat(data);if(data.length<100)break;page++}
 return{repos:out,etag:newEtag}}
+function parseRepoInput(v){v=(v||"").trim();if(!v)return null;
+let m=v.match(/github\.com[/:]([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?(?:[/?#].*)?$/i);
+if(m)return{owner:m[1],name:m[2]};
+m=v.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);if(m)return{owner:m[1],name:m[2]};
+m=v.match(/^[A-Za-z0-9_.-]+$/);if(m)return{owner:USER,name:v};
+return null}
+async function fetchOneRepo(owner,name){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),12000);
+let res;try{res=await fetch(`https://api.github.com/repos/${owner}/${name}`,{headers:{"Accept":"application/vnd.github+json"},signal:ctl.signal,cache:"no-store"})}catch(e){clearTimeout(timer);throw new Error("Chưa có mạng tới GitHub")}
+clearTimeout(timer);
+if(res.status===404)return null;
+if(res.status===403||res.status===429)throw new Error("GitHub giới hạn lượt load tạm thời");
+if(!res.ok)throw new Error("GitHub lỗi "+res.status);
+return await res.json()}
+async function refreshPinned(baseRepos){if(!pinned.length)return baseRepos;
+const own=new Set(baseRepos.map(r=>(repoOwner(r)+"/"+r.name).toLowerCase()));const out=[...baseRepos];const keep=[];
+for(const pin of pinned){const key=(pin.owner+"/"+pin.name).toLowerCase();
+if(own.has(key)){keep.push(pin);continue}
+try{const r=await fetchOneRepo(pin.owner,pin.name);
+if(r&&r.has_pages){r._pinned=true;r._owner=pin.owner;out.push(r);keep.push(pin)}
+else if(r&&!r.has_pages){/* repo còn nhưng chưa bật Pages: bỏ thẻ, giữ gán để bật Pages là hiện */keep.push(pin)}
+/* r===null: repo đã xoá -> bỏ gán, thẻ tự biến mất */}
+catch(e){keep.push(pin);const old=repos.find(x=>x._pinned&&repoOwner(x)===pin.owner&&x.name===pin.name);if(old)out.push(old)}}
+pinned=keep;save(LS.pinned,pinned);return out}
+async function addRepo(){const inp=$("repoInput"),parsed=parseRepoInput(inp.value);
+if(!parsed){toast("Dán link repo GitHub hoặc tên repo nhé");return}
+$("btnAddRepo").disabled=true;
+try{const r=await fetchOneRepo(parsed.owner,parsed.name);
+if(!r){toast("Không thấy repo "+parsed.owner+"/"+parsed.name+" trên GitHub");return}
+if(!r.has_pages){toast("Repo chưa bật GitHub Pages nên chưa hiện thẻ được");return}
+const owner=(r.owner&&r.owner.login)||parsed.owner;
+if(!pinned.some(x=>x.owner.toLowerCase()===owner.toLowerCase()&&x.name.toLowerCase()===r.name.toLowerCase())){pinned.push({owner:owner,name:r.name});save(LS.pinned,pinned)}
+r._pinned=true;r._owner=owner;
+repos=repos.filter(x=>!((repoOwner(x)+"/"+x.name).toLowerCase()===(owner+"/"+r.name).toLowerCase()));repos.push(r);
+inp.value="";lastErr=null;render();toast("🔗 Đã gán "+owner+"/"+r.name);
+}catch(e){toast(e.message||"Chưa load được repo")}finally{$("btnAddRepo").disabled=false}}
 async function sync(manual){if(syncing)return;
-if(!manual&&Date.now()-lastTry<90000)return; // tiết kiệm giới hạn 60 lượt/giờ của GitHub
+if(manual)etag=null; // bấm Làm mới: bỏ ETag, bắt buộc lấy dữ liệu mới nhất
+if(!manual&&Date.now()-lastTry<30000)return; // tự load cách nhau tối thiểu 30 giây, cân giới hạn 60 lượt/giờ
 syncing=true;lastTry=Date.now();render();$("btnSync").disabled=true;
 try{let result;
-try{result=await fetchAllRepos()}catch(e){if(/giới hạn/.test(e.message))throw e;await new Promise(r=>setTimeout(r,2000));result=await fetchAllRepos()}
-if(result.notModified){lastSync=new Date();lastErr=null;usingFallback=false;
+try{result=await fetchAllRepos(manual)}catch(e){if(/giới hạn/.test(e.message))throw e;await new Promise(r=>setTimeout(r,2000));result=await fetchAllRepos(manual)}
+if(result.notModified){repos=await refreshPinned(repos.filter(r=>!r._pinned));lastSync=new Date();lastErr=null;usingFallback=false;fromCache=false;
 const c=load(LS.cache,null);if(c){c.at=lastSync.toISOString();save(LS.cache,c)}
 if(manual)toast("Đã load · danh sách mới nhất");return}
 const fresh=result.repos;if(result.etag)etag=result.etag;
 const oldNames=new Set(repos.map(r=>r.name)),newNames=new Set(fresh.map(r=>r.name));
 const removed=[...oldNames].filter(n=>!newNames.has(n)),added=[...newNames].filter(n=>!oldNames.has(n));
-repos=fresh;lastSync=new Date();lastErr=null;usingFallback=false;
-save(LS.cache,{at:lastSync.toISOString(),etag:etag,repos:repos.map(r=>({name:r.name,homepage:r.homepage,has_pages:r.has_pages,html_url:r.html_url,description:r.description,pushed_at:r.pushed_at}))});
+repos=await refreshPinned(fresh);lastSync=new Date();lastErr=null;usingFallback=false;fromCache=false;
+save(LS.cache,{at:lastSync.toISOString(),etag:etag,repos:repos.map(r=>({name:r.name,_owner:repoOwner(r),_pinned:!!r._pinned,homepage:r.homepage,has_pages:r.has_pages,html_url:r.html_url,description:r.description,pushed_at:r.pushed_at}))});
 const alive=new Set(allApps().map(a=>a.id));
 favs=new Set([...favs].filter(id=>alive.has(id)));save(LS.fav,[...favs]);
 hidden=new Set([...hidden].filter(id=>alive.has(id)));save(LS.hidden,[...hidden]);
@@ -169,20 +211,22 @@ if(manual)toast(removed.length?`Đã load · ${removed.length} repo đã xoá bi
 }catch(e){lastErr=e.message||"Chưa load được GitHub";if(manual)toast(lastErr)}
 finally{syncing=false;$("btnSync").disabled=false;render()}}
 (function init(){document.documentElement.dataset.theme="jade";try{localStorage.setItem(LS.theme,"jade")}catch(e){}
-const c=load(LS.cache,null);if(c&&Array.isArray(c.repos)&&c.repos.length){repos=c.repos.filter(r=>r&&r.has_pages);lastSync=c.at?new Date(c.at):null;etag=c.etag||null}
+const c=load(LS.cache,null);if(c&&Array.isArray(c.repos)&&c.repos.length){repos=c.repos.filter(r=>r&&r.has_pages);lastSync=c.at?new Date(c.at):null;etag=c.etag||null;fromCache=true}
 else if(Array.isArray(window.MYAPP_FALLBACK)){repos=window.MYAPP_FALLBACK.map(n=>({name:n,has_pages:true}));usingFallback=true}
 favs=new Set([...favs].filter(id=>id.startsWith("gh:")));hidden=new Set([...hidden].filter(id=>id.startsWith("gh:")));recent=recent.filter(id=>id.startsWith("gh:"));
 render();sync(false)})();
 $("btnSync").addEventListener("click",()=>sync(true));
+$("btnAddRepo").addEventListener("click",addRepo);
+$("repoInput").addEventListener("keydown",e=>{if(e.key==="Enter")addRepo()});
 $("q").addEventListener("input",render);
 $("btnEdit").addEventListener("click",()=>{editMode=!editMode;$("editPanel").classList.toggle("on",editMode);render()});
 $("btnSync2").addEventListener("click",()=>sync(true));
 $("btnReset").addEventListener("click",()=>{hidden=new Set();favs=new Set();recent=[];
 [LS.custom,LS.hidden,LS.fav,LS.recent].forEach(k=>localStorage.removeItem(k));render();toast("Đã xoá ghim/ẩn trên máy này")});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(!lastSync||Date.now()-lastSync>180000))sync(false)});
-window.addEventListener("focus",()=>{if(!lastSync||Date.now()-lastSync>180000)sync(false)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(!lastSync||Date.now()-lastSync>60000))sync(false)});
+window.addEventListener("focus",()=>{if(!lastSync||Date.now()-lastSync>60000)sync(false)});
 window.addEventListener("online",()=>sync(false));
-setInterval(()=>{if(!document.hidden)sync(false)},5*60*1000);
+setInterval(()=>{if(!document.hidden)sync(false)},2*60*1000);
 let deferredPrompt=null;
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("btnInstall").style.display=""});
 $("btnInstall").addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("btnInstall").style.display="none"}});
